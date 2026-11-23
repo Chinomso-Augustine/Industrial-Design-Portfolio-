@@ -3,9 +3,9 @@ import { parkletProject } from './projects/parklet'
 import { accessibleWaterProject } from './projects/accessible-water'
 import { studentRunClinicProject } from './projects/student-run-clinic'
 
-// Your personal details. Change the introduction and links whenever you like.
-// Asset paths use Vite's base URL so they also work when hosted in a subfolder.
-const asset = (path) => `${import.meta.env.BASE_URL}images/${path}`
+function asset(path) {
+  return import.meta.env.BASE_URL + "images/" + path
+}
 
 export const profile = {
   name: 'Chinomso Augustine',
@@ -14,7 +14,7 @@ export const profile = {
   email: 'chinomsoaugustine073@gmail.com',
   about: [
     'I’m a designer working across physical products and digital experiences. I’m interested in the way objects feel, function, and fit into everyday life.',
-    'Outside of design, you’ll usually find me behind a camera—photographing sports, people, and the small details around me.',
+    'Outside of design, you’ll usually find me behind a camera—photographing sports, products, restaurants and people with my sony cameras',
   ],
   portrait: {
     src: asset('about/Me.jpg'),
@@ -33,7 +33,28 @@ export const profile = {
 
 // The slot property places a project in a numbered position in the Work grid.
 // Unfilled positions remain available for the projects you add later.
-export const projects = [socialStepStoolProject, parkletProject, accessibleWaterProject, studentRunClinicProject]
+export const projects = [
+  socialStepStoolProject,
+  parkletProject,
+  accessibleWaterProject,
+  studentRunClinicProject,
+  {
+    id: 'seat-at-the-table',
+    slot: 5,
+    title: 'Seat at the Table',
+    cover: asset('projects/seat-at-the-table/proj3perspective.png'),
+    coverAlt: 'Table render',
+    upcoming: true,
+  },
+  {
+    id: 'light-shade',
+    slot: 6,
+    title: 'Light Shade',
+    cover: asset('projects/light-shade/Lightshade perspective.png'),
+    coverAlt: 'Shade render',
+    upcoming: true,
+  },
+]
 
 // About images load directly from their existing folder.
 export const aboutPhotos = [
@@ -75,7 +96,7 @@ export const aboutPhotos = [
   },
 ]
 
-// Sports photography appears below the studio gallery.
+// Photography appears below the studio gallery.
 export const aboutPhotography = [
   {
     src: asset('about/WS1.jpg'),
@@ -94,5 +115,23 @@ export const aboutPhotography = [
     alt: 'Black-and-white action photograph of a UC Davis volleyball player spiking at the net',
     width: 3549,
     height: 5758,
+  },
+  {
+    src: asset('about/CHI02576.JPG'),
+    alt: 'Graduation portrait',
+    width: 1365,
+    height: 2048,
+  },
+  {
+    src: asset('about/20260901-CHI05333.JPG'),
+    alt: 'Colgate toothpaste',
+    width: 4000,
+    height: 6000,
+  },
+  {
+    src: asset('about/restu.JPG'),
+    alt: 'Afternoon tea',
+    width: 5249,
+    height: 7870,
   },
 ]

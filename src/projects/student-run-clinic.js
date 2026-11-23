@@ -5,12 +5,12 @@ function image(filename) {
 
 export const studentRunClinicProject = {
   id: 'student-run-clinic',
-  slot: 6,
+  slot: 4,
   title: 'Student Run Clinic',
   category: 'UI/UX design',
   summary: 'A collaborative redesign of a UC Davis student-run clinic website with research, wireframes, and high-fidelity homepage work.',
   cover: image('HeroImage.png'),
-  coverAlt: 'Student Run Clinic website redesign for Juvenile Caduceus Clinic at UC Davis',
+  coverAlt: 'Clinic redesign',
   coverPosition: 'center top',
   metadata: [
     ['Type', 'Collaborative Website Redesign'],
@@ -20,7 +20,7 @@ export const studentRunClinicProject = {
   ],
   hero: {
     src: image('HeroImage.png'),
-    alt: 'Overview of the Student Run Clinic website redesign',
+    alt: 'Clinic redesign',
     width: 1512,
     height: 851,
   },
@@ -43,7 +43,7 @@ export const studentRunClinicProject = {
       body: 'These are the designers and developers involved in this project. A collaborative clinic website redesign by designers and developers at #Include, a design club at UC Davis.',
       layout: 'wide',
       images: [
-        { src: image('Meet the Team.png'), alt: '#Include Davis designers and developers involved in the Student Run Clinic redesign', width: 1640, height: 923 },
+        { src: image('Meet the Team.png'), alt: 'Project team', width: 1640, height: 923 },
       ],
     },
     {
@@ -57,7 +57,7 @@ export const studentRunClinicProject = {
       ],
       layout: 'split',
       images: [
-        { src: image('Persona.png'), alt: 'User persona for the Student Run Clinic website redesign', width: 618, height: 586 },
+        { src: image('Persona.png'), alt: 'User persona', width: 618, height: 586 },
       ],
     },
     {
@@ -66,8 +66,8 @@ export const studentRunClinicProject = {
       body: 'Early layouts helped define the page structure, content hierarchy, and main user paths before visual styling was added.',
       layout: 'grid',
       images: [
-        { src: image('Lo-Fi.png'), alt: 'Low-fidelity homepage wireframes for the Student Run Clinic redesign', width: 1012, height: 1781 },
-        { src: image('teamLoFi.png'), alt: 'Low-fidelity wireframe explorations by the Student Run Clinic design team', width: 1728, height: 972 },
+        { src: image('Lo-Fi.png'), alt: 'Lo-fi wireframes', width: 1012, height: 1781 },
+        { src: image('teamLoFi.png'), alt: 'Team wireframes', width: 1728, height: 972 },
       ],
     },
     {
@@ -76,7 +76,7 @@ export const studentRunClinicProject = {
       body: 'The mid-fidelity stage refined spacing, navigation, and section placement so the experience could feel clearer and more usable.',
       layout: 'split-reverse',
       images: [
-        { src: image('Mid-Fi.png'), alt: 'Mid-fidelity homepage wireframes with refined navigation and content hierarchy', width: 1463, height: 2945 },
+        { src: image('Mid-Fi.png'), alt: 'Mid-fi wireframes', width: 1463, height: 2945 },
       ],
     },
     {
@@ -85,7 +85,7 @@ export const studentRunClinicProject = {
       body: "The high-fidelity design brought the clinic's purple visual system into the interface with more polished components and page details.",
       layout: 'split',
       images: [
-        { src: image('Hi-fi.png'), alt: "High-fidelity Student Run Clinic homepage using the clinic's purple visual system", width: 1512, height: 4093 },
+        { src: image('Hi-fi.png'), alt: 'Hi-fi homepage', width: 1512, height: 4093 },
       ],
     },
     {
@@ -94,10 +94,10 @@ export const studentRunClinicProject = {
       body: 'Additional design artifacts from my teammates helped guide the structure, flow, and testing direction for the final experience.',
       layout: 'grid',
       images: [
-        { src: image('Design Archetech.png'), alt: 'Design architecture artifact created by a teammate for the clinic redesign', width: 1512, height: 1530 },
-        { src: image('User Flow.png'), alt: 'User flow created by a teammate for the Student Run Clinic website', width: 1674, height: 1474 },
-        { src: image('usabilitytesting.png'), alt: 'Usability testing artifact from the clinic design team', width: 1707, height: 970 },
-        { src: image('Teammate Hi-Fi.png'), alt: 'High-fidelity interface work contributed by a teammate', width: 2940, height: 1846 },
+        { src: image('Design Archetech.png'), alt: 'Design architecture', width: 1512, height: 1530 },
+        { src: image('User Flow.png'), alt: 'User flow', width: 1674, height: 1474 },
+        { src: image('usabilitytesting.png'), alt: 'Usability testing', width: 1707, height: 970 },
+        { src: image('Teammate Hi-Fi.png'), alt: 'Team prototype', width: 2940, height: 1846 },
       ],
     },
     {
@@ -106,12 +106,12 @@ export const studentRunClinicProject = {
       body: "This stage brought together multiple homepage explorations and committee page iterations as the interface became more polished and aligned with the clinic's visual direction.",
       layout: 'grid',
       images: [
-        { src: image('home1.png'), alt: 'Student Run Clinic homepage design iteration one', width: 2940, height: 1846 },
-        { src: image('Home2.png'), alt: 'Student Run Clinic homepage design iteration two', width: 2940, height: 1846 },
-        { src: image('Home3.png'), alt: 'Student Run Clinic homepage design iteration three', width: 2940, height: 1846 },
-        { src: image('Home4.png'), alt: 'Student Run Clinic homepage design iteration four', width: 2940, height: 1846 },
-        { src: image('committee.png'), alt: 'Student Run Clinic partnership page design', width: 1512, height: 3525 },
-        { src: image('committee2.png'), alt: 'Student Run Clinic events page design', width: 1512, height: 4480 },
+        { src: image('home1.png'), alt: 'Homepage 1', width: 2940, height: 1846 },
+        { src: image('Home2.png'), alt: 'Homepage 2', width: 2940, height: 1846 },
+        { src: image('Home3.png'), alt: 'Homepage 3', width: 2940, height: 1846 },
+        { src: image('Home4.png'), alt: 'Homepage 4', width: 2940, height: 1846 },
+        { src: image('committee.png'), alt: 'Partnership page', width: 1512, height: 3525 },
+        { src: image('committee2.png'), alt: 'Events page', width: 1512, height: 4480 },
       ],
     },
     {
@@ -120,9 +120,9 @@ export const studentRunClinicProject = {
       body: 'We presented the final design direction and shared our process with the organization and design team.',
       layout: 'grid',
       images: [
-        { src: image('Presentation1.JPG'), alt: 'First presentation photograph from the Student Run Clinic project', width: 1616, height: 1080 },
-        { src: image('presentation2.JPG'), alt: 'Second presentation photograph from the Student Run Clinic project', width: 1616, height: 1080 },
-        { src: image('Clubimage.JPG'), alt: 'Club group after the Student Run Clinic presentation', width: 1616, height: 1080 },
+        { src: image('Presentation1.JPG'), alt: 'Team presentation', width: 1616, height: 1080 },
+        { src: image('presentation2.JPG'), alt: 'Group photo', width: 1616, height: 1080 },
+        { src: image('Clubimage.JPG'), alt: 'Club photo', width: 1616, height: 1080 },
       ],
     },
   ],

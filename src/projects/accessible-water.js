@@ -5,12 +5,12 @@ function image(filename) {
 
 export const accessibleWaterProject = {
   id: 'accessible-water',
-  slot: 4,
+  slot: 3,
   title: 'Accessible Water Fountain',
   category: 'Product design',
   summary: 'Retrofitting public fountains for inclusive, everyday hydration.',
   cover: image('fountain-concept.png'),
-  coverAlt: 'Accessible water fountain retrofit mouthpiece concept render',
+  coverAlt: 'Fountain render',
   metadata: [
     ['Type', 'UI/UX + Product Design'],
     ['Project Type', 'Physical Product Concept'],
@@ -19,7 +19,7 @@ export const accessibleWaterProject = {
   ],
   hero: {
     src: image('fountain-concept.png'),
-    alt: 'Accessible water fountain concept render',
+    alt: 'Fountain render',
     width: 1602,
     height: 1038,
   },
@@ -38,7 +38,7 @@ export const accessibleWaterProject = {
       images: [
         {
           src: image('prototyping-02.jpg'),
-          alt: 'Water fountain process frame 2',
+          alt: 'Workshop assembly',
           width: 2200,
           height: 1650,
         },
@@ -57,13 +57,13 @@ export const accessibleWaterProject = {
       images: [
         {
           src: image('prototyping-01.jpg'),
-          alt: 'Process and value framing visual 1',
+          alt: 'Plywood prep',
           width: 2200,
           height: 1650,
         },
         {
           src: image('prototyping-03.jpg'),
-          alt: 'Process and value framing visual 3',
+          alt: 'Cutting plywood',
           width: 2200,
           height: 1650,
         },
@@ -82,7 +82,7 @@ export const accessibleWaterProject = {
       images: [
         {
           src: image('crazy-8.png'),
-          alt: 'Crazy 8 ideation sheet',
+          alt: 'Ideation sketches',
           width: 980,
           height: 750,
         },
@@ -101,37 +101,37 @@ export const accessibleWaterProject = {
       images: [
         {
           src: image('prototype-01-a.jpg'),
-          alt: 'Prototype 1 - image 1',
+          alt: 'Cardboard prototype',
           width: 1237,
           height: 2200,
         },
         {
           src: image('prototype-01-b.jpg'),
-          alt: 'Prototype 1 - image 2',
+          alt: 'Prototype profile',
           width: 1237,
           height: 2200,
         },
         {
           src: image('prototype-02-a.jpg'),
-          alt: 'Prototype 2 - image 1',
+          alt: 'Mouthpiece prototype',
           width: 2200,
           height: 1650,
         },
         {
           src: image('prototype-02-b.jpg'),
-          alt: 'Prototype 2 - image 2',
+          alt: 'Reverse view',
           width: 2200,
           height: 1650,
         },
         {
           src: image('prototype-03-a.jpg'),
-          alt: 'Prototype 3 - image 1',
+          alt: 'Fountain prototype',
           width: 2200,
           height: 1650,
         },
         {
           src: image('prototype-03-b.jpg'),
-          alt: 'Prototype 3 - image 2',
+          alt: 'Prototype back',
           width: 2200,
           height: 1650,
         },
@@ -145,25 +145,25 @@ export const accessibleWaterProject = {
       images: [
         {
           src: image('presentation-01.jpg'),
-          alt: 'Presentation board at research conference',
+          alt: 'Fountain demonstration',
           width: 2200,
           height: 1650,
         },
         {
           src: image('presentation-02.jpg'),
-          alt: 'Presentation moment 2',
+          alt: 'Conference group',
           width: 2200,
           height: 1650,
         },
         {
           src: image('presentation-03.jpg'),
-          alt: 'Presentation moment 3',
+          alt: 'Outdoor showcase',
           width: 2200,
           height: 1650,
         },
         {
           src: image('presentation-04.jpg'),
-          alt: 'Team presenting project outcome',
+          alt: 'Research presentation',
           width: 1548,
           height: 2200,
         },
@@ -176,25 +176,25 @@ export const accessibleWaterProject = {
       images: [
         {
           src: image('team-chinomso.jpg'),
-          alt: 'Project team member Chinomso Augustine',
+          alt: 'Chinomso Augustine',
           width: 2200,
           height: 1650,
         },
         {
           src: image('team-devin.jpg'),
-          alt: 'Project team member Devin Bangayan',
+          alt: 'Devin Bangayan',
           width: 2200,
           height: 1650,
         },
         {
           src: image('team-marilyn.jpg'),
-          alt: 'Project team member Marilyn Bangayan',
+          alt: 'Marilyn Bangayan',
           width: 2200,
           height: 1650,
         },
         {
           src: image('team-crow.jpg'),
-          alt: 'Project team member Crow Raya',
+          alt: 'Crow Raya',
           width: 2200,
           height: 1237,
         },

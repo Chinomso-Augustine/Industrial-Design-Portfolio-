@@ -3,13 +3,15 @@ import { aboutPhotography, aboutPhotos, profile, projects } from './content'
 import RhinoModel from './components/RhinoModel'
 import './App.css'
 
+const publishedProjects = projects.filter((project) => !project.upcoming)
+
 function readRoute() {
   return window.location.hash.replace(/^#\/?/, '').replace(/\/$/, '') || 'work'
 }
 
 function findProject(route) {
   try {
-    return route.startsWith('project/') ? projects.find((item) => item.id === decodeURIComponent(route.slice(8))) : undefined
+    return route.startsWith('project/') ? publishedProjects.find((item) => item.id === decodeURIComponent(route.slice(8))) : undefined
   } catch {
     return undefined
   }
@@ -84,6 +86,7 @@ function Photo({ photo, onOpen, className = '', eager = false }) {
         <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
         <span className="photo-enlarge" aria-hidden="true">↗</span>
       </button>
+      {photo.caption && <figcaption className="photo-caption">{photo.caption}</figcaption>}
     </figure>
   )
 }
@@ -104,16 +107,20 @@ function Placeholder({ index }) {
 
 function ProjectCard({ project, index }) {
   const number = String(index + 1).padStart(2, '0')
+  const preview = (
+    <>
+      <div className="project-cover">
+        {project.cover ? <img src={project.cover} alt={project.coverAlt || project.title} style={{ objectPosition: project.coverPosition }} loading="lazy" decoding="async" /> : <span className="cover-pending">Images coming soon</span>}
+        <span className="project-card-number" aria-hidden="true">{number}</span>
+        {!project.upcoming && <span className="project-open" aria-hidden="true">View project ↗</span>}
+      </div>
+      <div className="project-caption"><h2>{project.title}</h2><span>{project.upcoming ? 'Coming soon' : project.category}</span></div>
+    </>
+  )
+
   return (
     <article className="project-card" data-project-slot={index + 1} aria-label={`Project ${number}: ${project.title}`}>
-      <a className="project-link" href={`#/project/${encodeURIComponent(project.id)}`}>
-        <div className="project-cover">
-          {project.cover ? <img src={project.cover} alt={project.coverAlt || project.title} style={{ objectPosition: project.coverPosition }} loading="lazy" decoding="async" /> : <span className="cover-pending">Images coming soon</span>}
-          <span className="project-card-number" aria-hidden="true">{number}</span>
-          <span className="project-open" aria-hidden="true">View project ↗</span>
-        </div>
-        <div className="project-caption"><h2>{project.title}</h2><span>{project.category}</span></div>
-      </a>
+      {project.upcoming ? preview : <a className="project-link" href={`#/project/${encodeURIComponent(project.id)}`}>{preview}</a>}
     </article>
   )
 }
@@ -177,7 +184,7 @@ function About({ onOpen }) {
         </div>
       )}
       {aboutPhotography.length > 0 && (
-        <div className="about-photography-grid" role="group" aria-label="Selected sports photography">
+        <div className="about-photography-grid" role="group" aria-label="Selected photography">
           {aboutPhotography.map((photo, index) => <Photo key={photo.src} photo={photo} onOpen={() => onOpen(photos, index + aboutPhotos.length + (profile.portrait ? 1 : 0))} />)}
         </div>
       )}
@@ -220,11 +227,10 @@ function Project({ project, onOpen }) {
   const hero = project.hero || (project.cover ? { src: project.cover, alt: project.coverAlt || project.title } : null)
   const gallery = editorial ? [hero, ...project.sections.flatMap((section) => section.images || [])].filter(Boolean) : project.images?.length ? project.images : hero ? [hero] : []
   const openPhoto = (photo) => onOpen(gallery, gallery.indexOf(photo))
-  const nextProject = projects.length > 1 ? projects[(projects.indexOf(project) + 1) % projects.length] : null
+  const nextProject = publishedProjects.length > 1 ? publishedProjects[(publishedProjects.indexOf(project) + 1) % publishedProjects.length] : null
   const metadata = project.metadata || [['Discipline', project.category], ['Year', project.year], ['Type', project.role], ['Tools', project.tools]].filter(([, value]) => value)
   return (
     <article className={`case-study${editorial ? ' case-study--editorial' : ''}`} aria-labelledby="project-title">
-      <a className="text-link return-link" href="#/work">← All work</a>
       <header className="project-header">
         <div>
           <p className="eyebrow">{project.slot ? `Project ${String(project.slot).padStart(2, '0')} / ` : ''}{project.category}</p>
@@ -246,10 +252,11 @@ function Project({ project, onOpen }) {
           {project.sections.map((section) => <CaseStudySection key={section.id} section={section} projectId={project.id} onOpenPhoto={openPhoto} />)}
         </>
       ) : <div className="project-gallery">{gallery.map((photo, index) => <Photo key={`${photo.src}-${index}`} photo={photo} onOpen={() => onOpen(gallery, index)} />)}</div>}
-      <nav className="project-pagination" aria-label="Project navigation">
-        <a className="text-link" href="#/work">← All work</a>
-        {nextProject && <a className="text-link" href={`#/project/${encodeURIComponent(nextProject.id)}`}>Next: {nextProject.title} →</a>}
-      </nav>
+      {nextProject && (
+        <nav className="project-pagination" aria-label="Project navigation">
+          <a className="text-link" href={`#/project/${encodeURIComponent(nextProject.id)}`}>Next: {nextProject.title} →</a>
+        </nav>
+      )}
     </article>
   )
 }
@@ -339,7 +346,7 @@ function App() {
     <>
       <a className="skip-link" href="#main" onClick={(event) => { event.preventDefault(); mainRef.current?.focus() }}>Skip to content</a>
       <Navigation key={route} active={active} />
-      <main id="main" ref={mainRef} className="site-main" tabIndex={-1}><RouteContent key={route} route={route} /></main>
+      <main id="main" ref={mainRef} className="site-main" data-project-id={project?.id} tabIndex={-1}><RouteContent key={route} route={route} /></main>
       <Footer />
     </>
   )

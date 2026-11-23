@@ -6,12 +6,12 @@ function image(filename) {
 
 export const parkletProject = {
   id: 'parklet-design',
-  slot: 3,
+  slot: 2,
   title: 'Parklet Design',
   category: 'Industrial design',
   summary: 'A modular streetside parklet concept designed for studying and gathering.',
   cover: image('parklet-context.jpg'),
-  coverAlt: 'A rendering of the ribbed parklet concept with standing and seated workspaces outside Temple Coffee',
+  coverAlt: 'Parklet rendering',
   coverPosition: '65% center',
   metadata: [
     ['Type', 'Industrial design + fabrication'],
@@ -21,7 +21,7 @@ export const parkletProject = {
   ],
   hero: {
     src: image('parklet-context.jpg'),
-    alt: 'Rendered parklet concept on the sidewalk outside Temple Coffee in Downtown Davis',
+    alt: 'Parklet rendering',
     width: 2200,
     height: 1423,
   },
@@ -44,7 +44,7 @@ export const parkletProject = {
       body: 'Each member started with individual sketches exploring different ideas. Some of my sketches were inspired by objects around me, such as my mouse. After modeling our top three concepts, we selected one to develop further.',
       layout: 'split',
       images: [
-        { src: image('concept-sketches.jpg'), alt: 'Sketchbook pages showing parklet form explorations and early dimensions', width: 1245, height: 2200 },
+        { src: image('concept-sketches.jpg'), alt: 'Concept sketches', width: 1245, height: 2200 },
       ],
     },
     {
@@ -65,7 +65,7 @@ export const parkletProject = {
       body: 'To develop a feasible solution that could be translated into reality, we included dimensions. The plan brings the modules, seating, and circulation into one coordinated layout.',
       layout: 'split-reverse',
       images: [
-        { src: image('dimensioned-plan.png'), alt: 'Dimensioned parklet floor plan showing the seven-foot width, twenty-foot length, and seating modules', width: 1259, height: 867 },
+        { src: image('dimensioned-plan.png'), alt: 'Dimensioned plan', width: 1259, height: 867 },
       ],
     },
     {
@@ -74,11 +74,11 @@ export const parkletProject = {
       body: 'Due to limited materials, we were only able to build one side of the full-scale model. With the cardboard pieces precisely cut, the fun part began. We assembled the small-scale model first, followed by the full-scale prototype. After a few days, our model was ready for presentation.',
       layout: 'grid-three',
       images: [
-        { src: image('laser-cutting.jpg'), alt: 'Chinomso checking cardboard parklet components at the laser cutter', width: 1650, height: 2200 },
-        { src: image('prototype-assembly.jpg'), alt: 'Large cardboard parklet pieces during prototype assembly', width: 1650, height: 2200 },
-        { src: image('Assemly.png'), alt: 'Chinomso using a hot glue gun to assemble the layered cardboard parklet prototype', width: 3024, height: 4032 },
-        { src: image('team-fabrication.jpg'), alt: 'Team members collaborating on the parklet prototype', width: 1650, height: 2200 },
-        { src: image('assembly-progress.jpg'), alt: 'The layered cardboard parklet structure taking shape during assembly', width: 1650, height: 2200 },
+        { src: image('laser-cutting.jpg'), alt: 'Laser cutting', width: 1650, height: 2200 },
+        { src: image('prototype-assembly.jpg'), alt: 'Cardboard components', width: 1650, height: 2200 },
+        { src: image('Assemly.png'), alt: 'Hot gluing', width: 3024, height: 4032 },
+        { src: image('team-fabrication.jpg'), alt: 'Team fabrication', width: 1650, height: 2200 },
+        { src: image('assembly-progress.jpg'), alt: 'Assembly progress', width: 1650, height: 2200 },
       ],
     },
     {
@@ -87,9 +87,9 @@ export const parkletProject = {
       body: 'The final model communicated our idea: extending public space so more people can enjoy it. The concept considers different ways of working, including seated and standing use, as well as space for wheelchair users.',
       layout: 'grid',
       images: [
-        { src: image('final-prototype-01.jpg'), alt: 'The full-scale parklet prototype showing the layered cardboard ribs, seating, and canopy', width: 1650, height: 2200 },
-        { src: image('final-prototype-02.jpg'), alt: 'A second view of the finished cardboard parklet prototype', width: 1650, height: 2200 },
-        { src: image('scale-model.jpg'), alt: 'Small-scale parklet model showing the complete arrangement of seating modules', width: 2200, height: 1650 },
+        { src: image('final-prototype-01.jpg'), alt: 'Parklet prototype', width: 1650, height: 2200 },
+        { src: image('final-prototype-02.jpg'), alt: 'Prototype angle', width: 1650, height: 2200 },
+        { src: image('scale-model.jpg'), alt: 'Scale model', width: 2200, height: 1650 },
       ],
     },
   ],
