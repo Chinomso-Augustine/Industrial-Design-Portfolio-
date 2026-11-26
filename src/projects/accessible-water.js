@@ -192,12 +192,6 @@ export const accessibleWaterProject = {
           width: 2200,
           height: 1650,
         },
-        {
-          src: image('team-crow.jpg'),
-          alt: 'Crow Raya',
-          width: 2200,
-          height: 1237,
-        },
       ],
     },
   ],

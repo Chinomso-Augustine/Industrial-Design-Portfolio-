@@ -200,6 +200,13 @@ function CaseStudySection({ section, projectId, onOpenPhoto }) {
         <h2 id={headingId}>{section.title}</h2>
         {section.body && <p className="case-section-body">{section.body}</p>}
         {section.bullets?.length > 0 && <ul className="case-section-bullets">{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}
+        {section.steps && (
+          <>
+            <h3 className="case-section-body">{section.steps.title}</h3>
+            <ol className="case-section-bullets">{section.steps.items.map((item) => <li key={item}>{item}</li>)}</ol>
+          </>
+        )}
+        {section.link && <a className="text-link case-study-link" href={section.link.url} target="_blank" rel="noopener noreferrer">{section.link.label}</a>}
         {section.cutList?.length > 0 && (
           <table className="case-cut-list">
             <caption>Lumber cut list</caption>
@@ -236,6 +243,7 @@ function Project({ project, onOpen }) {
           <p className="eyebrow">{project.slot ? `Project ${String(project.slot).padStart(2, '0')} / ` : ''}{project.category}</p>
           <h1 id="project-title">{project.title}</h1>
           {project.summary && <p className="project-summary">{project.summary}</p>}
+          {project.link && <a className="text-link case-study-link" href={project.link.url} target="_blank" rel="noopener noreferrer">{project.link.label}</a>}
         </div>
         {metadata.length > 0 && <dl className="project-metadata">{metadata.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
       </header>

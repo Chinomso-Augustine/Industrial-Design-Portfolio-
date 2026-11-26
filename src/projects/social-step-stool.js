@@ -100,19 +100,19 @@ export const socialStepStoolProject = {
         },
         {
           src: image("materials.png"),
-          alt: "Materials",
+          alt: "Building materials",
           width: 4032,
           height: 3024,
         },
         {
           src: image("clamping.png"),
-          alt: "Clamping",
+          alt: "Clamping frame",
           width: 3024,
           height: 4032,
         },
         {
           src: image("Clamping and screwing.png"),
-          alt: "Fastening",
+          alt: "Fastening frame",
           width: 3024,
           height: 4032,
         },

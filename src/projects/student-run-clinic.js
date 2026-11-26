@@ -66,7 +66,7 @@ export const studentRunClinicProject = {
       body: 'Early layouts helped define the page structure, content hierarchy, and main user paths before visual styling was added.',
       layout: 'grid',
       images: [
-        { src: image('Lo-Fi.png'), alt: 'Lo-fi wireframes', width: 1012, height: 1781 },
+        { src: image('Lo-Fi.png'), alt: 'Early wireframes', width: 1012, height: 1781 },
         { src: image('teamLoFi.png'), alt: 'Team wireframes', width: 1728, height: 972 },
       ],
     },
@@ -76,7 +76,7 @@ export const studentRunClinicProject = {
       body: 'The mid-fidelity stage refined spacing, navigation, and section placement so the experience could feel clearer and more usable.',
       layout: 'split-reverse',
       images: [
-        { src: image('Mid-Fi.png'), alt: 'Mid-fi wireframes', width: 1463, height: 2945 },
+        { src: image('Mid-Fi.png'), alt: 'Refined wireframes', width: 1463, height: 2945 },
       ],
     },
     {
@@ -85,7 +85,7 @@ export const studentRunClinicProject = {
       body: "The high-fidelity design brought the clinic's purple visual system into the interface with more polished components and page details.",
       layout: 'split',
       images: [
-        { src: image('Hi-fi.png'), alt: 'Hi-fi homepage', width: 1512, height: 4093 },
+        { src: image('Hi-fi.png'), alt: 'Polished homepage', width: 1512, height: 4093 },
       ],
     },
     {
@@ -106,10 +106,10 @@ export const studentRunClinicProject = {
       body: "This stage brought together multiple homepage explorations and committee page iterations as the interface became more polished and aligned with the clinic's visual direction.",
       layout: 'grid',
       images: [
-        { src: image('home1.png'), alt: 'Homepage 1', width: 2940, height: 1846 },
-        { src: image('Home2.png'), alt: 'Homepage 2', width: 2940, height: 1846 },
-        { src: image('Home3.png'), alt: 'Homepage 3', width: 2940, height: 1846 },
-        { src: image('Home4.png'), alt: 'Homepage 4', width: 2940, height: 1846 },
+        { src: image('home1.png'), alt: 'First homepage', width: 2940, height: 1846 },
+        { src: image('Home2.png'), alt: 'Second homepage', width: 2940, height: 1846 },
+        { src: image('Home3.png'), alt: 'Third homepage', width: 2940, height: 1846 },
+        { src: image('Home4.png'), alt: 'Fourth homepage', width: 2940, height: 1846 },
         { src: image('committee.png'), alt: 'Partnership page', width: 1512, height: 3525 },
         { src: image('committee2.png'), alt: 'Events page', width: 1512, height: 4480 },
       ],

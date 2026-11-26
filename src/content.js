@@ -2,6 +2,7 @@ import { socialStepStoolProject } from './projects/social-step-stool'
 import { parkletProject } from './projects/parklet'
 import { accessibleWaterProject } from './projects/accessible-water'
 import { studentRunClinicProject } from './projects/student-run-clinic'
+import { neuronEdgeAiProject } from './projects/neuron-edge-ai'
 
 function asset(path) {
   return import.meta.env.BASE_URL + "images/" + path
@@ -11,7 +12,7 @@ export const profile = {
   name: 'Chinomso Augustine',
   greeting: 'Hi, I’m Chinomso!',
   discipline: 'Industrial design & physical experiences',
-  email: 'chinomsoaugustine073@gmail.com',
+  email: 'chinomso.aa@gmail.com',
   about: [
     'I’m a designer working across physical products and digital experiences. I’m interested in the way objects feel, function, and fit into everyday life.',
     'Outside of design, you’ll usually find me behind a camera—photographing sports, products, restaurants and people with my sony cameras',
@@ -38,9 +39,10 @@ export const projects = [
   parkletProject,
   accessibleWaterProject,
   studentRunClinicProject,
+  neuronEdgeAiProject,
   {
     id: 'seat-at-the-table',
-    slot: 5,
+    slot: 6,
     title: 'Seat at the Table',
     cover: asset('projects/seat-at-the-table/proj3perspective.png'),
     coverAlt: 'Table render',
@@ -48,7 +50,7 @@ export const projects = [
   },
   {
     id: 'light-shade',
-    slot: 6,
+    slot: 7,
     title: 'Light Shade',
     cover: asset('projects/light-shade/Lightshade perspective.png'),
     coverAlt: 'Shade render',
