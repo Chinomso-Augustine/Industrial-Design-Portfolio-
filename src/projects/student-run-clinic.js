@@ -14,8 +14,8 @@ export const studentRunClinicProject = {
   coverPosition: 'center top',
   metadata: [
     ['Type', 'Collaborative Website Redesign'],
-    ['Duration', 'Two academic quarters'],
-    ['Focus', 'Homepage design + prototyping'],
+    ['Tools', 'Figma'],
+    ['Duration', '2 months'],
     ['Team', '#Include Davis'],
   ],
   hero: {

@@ -12,10 +12,10 @@ export const accessibleWaterProject = {
   cover: image('fountain-concept.png'),
   coverAlt: 'Fountain render',
   metadata: [
-    ['Type', 'UI/UX + Product Design'],
-    ['Project Type', 'Physical Product Concept'],
-    ['Scope', 'Research + Prototyping'],
-    ['Context', 'UC Davis'],
+    ['Type', 'Group Project'],
+    ['Tools', 'Rhino, Saw'],
+    ['Duration', '1 yr'],
+    ['Material', 'Wood'],
   ],
   hero: {
     src: image('fountain-concept.png'),

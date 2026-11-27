@@ -16,7 +16,7 @@ export const parkletProject = {
   metadata: [
     ['Type', 'Industrial design + fabrication'],
     ['Tools', 'Sketching, Rhino 8, laser cutting'],
-    ['Focus', 'Public seating + spatial experience'],
+    ['Duration', '5 weeks'],
     ['Material', 'Layered cardboard'],
   ],
   hero: {
