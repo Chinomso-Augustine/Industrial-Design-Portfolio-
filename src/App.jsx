@@ -236,11 +236,13 @@ function Project({ project, onOpen }) {
   const openPhoto = (photo) => onOpen(gallery, gallery.indexOf(photo))
   const nextProject = publishedProjects.length > 1 ? publishedProjects[(publishedProjects.indexOf(project) + 1) % publishedProjects.length] : null
   const metadata = project.metadata || [['Discipline', project.category], ['Year', project.year], ['Type', project.role], ['Tools', project.tools]].filter(([, value]) => value)
+  const projectNumber = project.slot ? `Project ${String(project.slot).padStart(2, '0')}` : null
+  const projectLabel = [projectNumber, project.category].filter(Boolean).join(' / ')
   return (
     <article className={`case-study${editorial ? ' case-study--editorial' : ''}`} aria-labelledby="project-title">
       <header className="project-header">
         <div>
-          <p className="eyebrow">{project.slot ? `Project ${String(project.slot).padStart(2, '0')} / ` : ''}{project.category}</p>
+          {projectLabel && <p className="eyebrow">{projectLabel}</p>}
           <h1 id="project-title">{project.title}</h1>
           {project.summary && <p className="project-summary">{project.summary}</p>}
           {project.link && <a className="text-link case-study-link" href={project.link.url} target="_blank" rel="noopener noreferrer">{project.link.label}</a>}

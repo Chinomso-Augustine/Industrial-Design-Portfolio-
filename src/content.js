@@ -56,6 +56,13 @@ export const projects = [
     coverAlt: 'Shade render',
     upcoming: true,
   },
+  {
+    id: 'adu-housing',
+    slot: 8,
+    title: 'ADU Housing',
+    cover: asset('projects/adu-housing/ADU.png'),
+    coverAlt: 'Cutaway rendering of an accessory dwelling unit showing its roof and interior layout',
+  },
 ]
 
 // About images load directly from their existing folder.
