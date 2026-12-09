@@ -145,7 +145,16 @@
 .case-study-section--split-reverse .case-section-copy { grid-column: 2; grid-row: 1; }
 .case-study-section--split-reverse .case-section-media { grid-column: 1; grid-row: 1; }
 .case-study-section[aria-labelledby="student-run-clinic-mid-fidelity"] .photo-button { box-shadow: 0 0 0 1px #ded6e7; }
-.case-study-section--row .case-section-media { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(6px, 2vw, 20px); }
+.case-study-section--row .case-section-media,
+.case-study-section[aria-labelledby="seat-at-the-table-process"] .case-section-media {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 20px);
+}
+.editorial-photo img[src$="/seat-at-the-table/Inspiration.jpg"] {
+  aspect-ratio: 1300 / 1293;
+  object-fit: cover;
+  object-position: top;
+}
 .case-study-section[aria-labelledby="social-step-stool-development"] .photo-button img { aspect-ratio: 1; object-fit: cover; object-position: 31% center; }
 .case-study-section[aria-labelledby="social-step-stool-final-design"] .photo-button img { aspect-ratio: 3 / 4; object-fit: cover; }
 .case-study-section[aria-labelledby="social-step-stool-final-design"] .photo-button img[src$="/group Assemble.png"] { background: #f2f2f0; object-fit: contain; }
@@ -220,6 +229,7 @@
   [src$="/social-step-stool/back.png"],
   [src$="/social-step-stool/buttom.png"]
 ) { clip-path: inset(5% 0 0); }
+.lightbox-image[src$="/seat-at-the-table/Inspiration.jpg"] { clip-path: inset(0 0 7%); }
 .lightbox-count { position: absolute; left: 32px; top: 36px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .lightbox-arrow { position: absolute; top: 50%; padding: 15px; background: transparent; font-size: 25px; }
 .lightbox-previous { left: 10px; }

@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { Rhino3dmLoader } from "three/addons/loaders/3DMLoader.js";
 import { TrackballControls } from "three/addons/controls/TrackballControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import rhinoScriptUrl from "rhino3dm/rhino3dm.js?url";
 import rhinoWasmUrl from "rhino3dm/rhino3dm.wasm?url";
 
@@ -19,11 +20,28 @@ function disposeObject(object) {
   resources.forEach((resource) => resource.dispose());
 }
 
-function applyRhinoDisplayColors(model) {
+function applyRhinoMaterials(model, { useRenderedMaterials, textureRepeat, anisotropy }) {
   const coloredMaterials = new Map();
 
   model.traverse((object) => {
     if (!object.isMesh) return;
+
+    const sourceMaterials = Array.isArray(object.material) ? object.material : [object.material];
+    if (useRenderedMaterials) {
+      for (const material of sourceMaterials) {
+        for (const texture of [material?.map, material?.emissiveMap]) {
+          if (!texture) continue;
+          texture.colorSpace = THREE.SRGBColorSpace;
+          texture.anisotropy = anisotropy;
+          if (textureRepeat > 0) {
+            texture.wrapS = THREE.RepeatWrapping;
+            texture.wrapT = THREE.RepeatWrapping;
+            texture.repeat.setScalar(textureRepeat);
+          }
+        }
+      }
+      return;
+    }
 
     const displayColor = object.userData.attributes?.drawColor;
     if (!displayColor) return;
@@ -34,7 +52,6 @@ function applyRhinoDisplayColors(model) {
       displayColor.b / 255,
       THREE.SRGBColorSpace,
     );
-    const sourceMaterials = Array.isArray(object.material) ? object.material : [object.material];
     const materials = sourceMaterials.map((sourceMaterial) => {
       if (!sourceMaterial?.color) return sourceMaterial;
 
@@ -51,6 +68,17 @@ function applyRhinoDisplayColors(model) {
   });
 }
 
+function createStudioEnvironment(renderer) {
+  const room = new RoomEnvironment();
+  const generator = new THREE.PMREMGenerator(renderer);
+  try {
+    return generator.fromScene(room, 0.025);
+  } finally {
+    generator.dispose();
+    room.dispose();
+  }
+}
+
 export default function mountRhinoViewer(container) {
   const status = container.querySelector("[data-rhino-status]");
   const figure = container.closest("figure");
@@ -61,6 +89,8 @@ export default function mountRhinoViewer(container) {
   let frame = 0;
   let radius = 0;
   let interacting = false;
+  const useRenderedMaterials = container.dataset.displayMode === "rendered";
+  const textureRepeat = Number(container.dataset.textureRepeat);
   const initialZoom = Math.max(Number(container.dataset.initialZoom) || 1, 0.1);
 
   function setStatus(message) {
@@ -81,6 +111,16 @@ export default function mountRhinoViewer(container) {
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(container.dataset.background || "#d7e2e8");
+  const supportsEnvironment = useRenderedMaterials && (
+    renderer.extensions.has("EXT_color_buffer_float") || renderer.extensions.has("EXT_color_buffer_half_float")
+  );
+  const environmentTarget = supportsEnvironment ? createStudioEnvironment(renderer) : null;
+  if (environmentTarget) {
+    scene.environment = environmentTarget.texture;
+    scene.environmentRotation.x = Math.PI / 2; // The environment is Y-up and Rhino models are Z-up.
+    scene.environmentIntensity = 0.85;
+    renderer.toneMapping = THREE.NeutralToneMapping;
+  }
   const camera = new THREE.PerspectiveCamera(45, 1, 0.01, 1000);
   camera.up.set(0, 0, 1);
   camera.position.set(10, -10, 8);
@@ -93,8 +133,8 @@ export default function mountRhinoViewer(container) {
   const controls = new TrackballControls(camera, renderer.domElement);
   controls.staticMoving = true;
   controls.multiTouchRoll = true;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0x516575, 2.5));
-  const light = new THREE.DirectionalLight(0xffffff, 3);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x516575, environmentTarget ? 0.5 : 2.5));
+  const light = new THREE.DirectionalLight(0xffffff, environmentTarget ? 1.25 : 3);
   light.position.set(1, -2, 3);
   scene.add(light);
 
@@ -208,7 +248,11 @@ export default function mountRhinoViewer(container) {
       model.traverse((child) => {
         if (hiddenObjects.has(child.userData.attributes?.id) || child.isLine) child.visible = false;
       });
-      applyRhinoDisplayColors(model);
+      applyRhinoMaterials(model, {
+        useRenderedMaterials,
+        textureRepeat,
+        anisotropy: Math.max(1, Math.min(8, renderer.capabilities.getMaxAnisotropy())),
+      });
       model.updateMatrixWorld(true);
       const box = new THREE.Box3();
       model.traverseVisible((child) => {
@@ -268,6 +312,7 @@ export default function mountRhinoViewer(container) {
     loader.dispose();
     if (loader.workerSourceURL) URL.revokeObjectURL(loader.workerSourceURL);
     disposeObject(scene);
+    environmentTarget?.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
     renderer.domElement.remove();

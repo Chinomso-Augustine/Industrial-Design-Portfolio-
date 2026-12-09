@@ -51,6 +51,8 @@ export default function RhinoModel({ model }) {
         style={{ '--rhino-background': model.background || '#d7e2e8' }}
         data-model-src={model.src}
         data-model-title={model.title}
+        data-display-mode={model.displayMode}
+        data-texture-repeat={model.textureRepeat}
         data-background={model.background || '#d7e2e8'}
         data-hidden-objects={model.hiddenObjects?.join(',') || ''}
         data-initial-zoom={model.initialZoom || 1}

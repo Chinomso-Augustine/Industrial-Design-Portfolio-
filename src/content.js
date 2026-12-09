@@ -1,3 +1,4 @@
+import { seatAtTheTableProject } from './projects/seat-at-the-table'
 import { socialStepStoolProject } from './projects/social-step-stool'
 import { parkletProject } from './projects/parklet'
 import { accessibleWaterProject } from './projects/accessible-water'
@@ -35,19 +36,12 @@ export const profile = {
 // The slot property places a project in a numbered position in the Work grid.
 // Unfilled positions remain available for the projects you add later.
 export const projects = [
+  seatAtTheTableProject,
   socialStepStoolProject,
   parkletProject,
   accessibleWaterProject,
   studentRunClinicProject,
   neuronEdgeAiProject,
-  {
-    id: 'seat-at-the-table',
-    slot: 6,
-    title: 'Seat at the Table',
-    cover: asset('projects/seat-at-the-table/proj3perspective.png'),
-    coverAlt: 'Table render',
-    upcoming: true,
-  },
   {
     id: 'light-shade',
     slot: 7,
