@@ -195,9 +195,13 @@ function About({ onOpen }) {
 function CaseStudySection({ section, projectId, onOpenPhoto }) {
   const headingId = `${projectId}-${section.id}`
   return (
-    <section className={`case-study-section case-study-section--${section.layout || 'wide'}`} aria-labelledby={headingId}>
+    <section
+      className={`case-study-section case-study-section--${section.layout || 'wide'}`}
+      aria-labelledby={section.title ? headingId : undefined}
+      aria-label={section.title ? undefined : section.model?.title}
+    >
       <div className="case-section-copy">
-        <h2 id={headingId}>{section.title}</h2>
+        {section.title && <h2 id={headingId}>{section.title}</h2>}
         {section.body && <p className="case-section-body">{section.body}</p>}
         {section.bullets?.length > 0 && <ul className="case-section-bullets">{section.bullets.map((item) => <li key={item}>{item}</li>)}</ul>}
         {section.steps && (
@@ -222,7 +226,7 @@ function CaseStudySection({ section, projectId, onOpenPhoto }) {
         )}
       </div>
       <div className="case-section-media">
-        {section.model && <RhinoModel model={section.model} />}
+        {section.model && <RhinoModel model={section.model} showTitle={section.model.title !== section.title} />}
         {section.images?.map((photo, index) => <Photo key={`${photo.src}-${index}`} photo={photo} className="editorial-photo" onOpen={() => onOpenPhoto(photo)} />)}
       </div>
     </section>

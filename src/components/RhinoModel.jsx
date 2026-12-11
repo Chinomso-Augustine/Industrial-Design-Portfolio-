@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 
-export default function RhinoModel({ model }) {
+export default function RhinoModel({ model, showTitle = true }) {
   const containerRef = useRef(null)
 
   useEffect(() => {
@@ -38,11 +38,11 @@ export default function RhinoModel({ model }) {
   return (
     <figure className="rhino-model" data-rhino-model>
       <div className="rhino-model-heading">
-        <p>{model.title}</p>
+        {showTitle && <p>{model.title}</p>}
         <div className="rhino-model-actions">
           <button type="button" data-rhino-fullscreen aria-label={`Expand ${model.title} to full screen`}>Full screen</button>
           <button type="button" data-rhino-reset disabled>Reset view</button>
-          <a href={model.src} download>Download .3dm ↗</a>
+          {model.downloadable !== false && <a href={model.src} download>Download .3dm ↗</a>}
         </div>
       </div>
       <div

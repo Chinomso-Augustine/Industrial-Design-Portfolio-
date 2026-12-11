@@ -122,8 +122,10 @@
 .case-features dd { max-width: 280px; color: var(--muted); font-size: 13px; line-height: 1.8; }
 .case-study-section { padding: 82px 0; border-top: 1px solid var(--line); }
 .case-section-copy { max-width: 630px; margin-bottom: 42px; }
+.case-section-copy:empty { display: none; }
 .case-study-section[aria-labelledby="social-step-stool-reflection"] .case-section-copy { max-width: none; }
 .case-section-body { margin-top: 22px; }
+.case-study-section[aria-labelledby="seat-at-the-table-heading-2"] .case-section-body { font-weight: 700; }
 .case-study-section--centered .case-section-copy {
   display: grid;
   justify-items: center;
@@ -144,17 +146,40 @@
 .case-study-section--split-reverse { grid-template-columns: 1.25fr .75fr; }
 .case-study-section--split-reverse .case-section-copy { grid-column: 2; grid-row: 1; }
 .case-study-section--split-reverse .case-section-media { grid-column: 1; grid-row: 1; }
+.case-study-section[aria-labelledby="seat-at-the-table-inspiration"] .case-section-media {
+  width: 100%;
+  /* Size the columns from the cropped image ratios so both images share a height. */
+  grid-template-columns: minmax(0, 974fr) minmax(0, 1293fr);
+  gap: clamp(10px, 2vw, 24px);
+  align-items: start;
+}
 .case-study-section[aria-labelledby="student-run-clinic-mid-fidelity"] .photo-button { box-shadow: 0 0 0 1px #ded6e7; }
 .case-study-section--row .case-section-media,
-.case-study-section[aria-labelledby="seat-at-the-table-process"] .case-section-media {
+.case-study-section[aria-labelledby="seat-at-the-table-process"] .case-section-media,
+.case-study-section[aria-labelledby="seat-at-the-table-3d-iterations"] .case-section-media {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(6px, 2vw, 20px);
 }
-.editorial-photo img[src$="/seat-at-the-table/Inspiration.jpg"] {
-  aspect-ratio: 1300 / 1293;
+.case-study-section[aria-labelledby="seat-at-the-table-heading-5"] .editorial-photo:not(:has(img[src$="/seat-at-the-table/s2.png"])),
+.case-study-section[aria-labelledby="seat-at-the-table-assembling"] .editorial-photo {
+  width: min(80%, 300px);
+  justify-self: center;
+}
+.case-study-section[aria-labelledby="seat-at-the-table-3d-iterations"] .editorial-photo:first-child { grid-column: 1 / -1; }
+.editorial-photo img[src$="/seat-at-the-table/3d1.png"] {
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  object-position: center 58%;
+}
+.editorial-photo img:is(
+  [src$="/seat-at-the-table/Inspiration.jpg"],
+  [src$="/seat-at-the-table/Inspiration2.jpg"]
+) {
   object-fit: cover;
   object-position: top;
 }
+.editorial-photo img[src$="/seat-at-the-table/Inspiration.jpg"] { aspect-ratio: 1300 / 1293; }
+.editorial-photo img[src$="/seat-at-the-table/Inspiration2.jpg"] { aspect-ratio: 1300 / 974; }
 .case-study-section[aria-labelledby="social-step-stool-development"] .photo-button img { aspect-ratio: 1; object-fit: cover; object-position: 31% center; }
 .case-study-section[aria-labelledby="social-step-stool-final-design"] .photo-button img { aspect-ratio: 3 / 4; object-fit: cover; }
 .case-study-section[aria-labelledby="social-step-stool-final-design"] .photo-button img[src$="/group Assemble.png"] { background: #f2f2f0; object-fit: contain; }
@@ -200,6 +225,7 @@
 .rhino-model { min-width: 0; }
 .rhino-model-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; font-size: 13px; line-height: 1.6; }
 .rhino-model-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.rhino-model-actions:only-child { margin-inline-start: auto; }
 .rhino-model-actions button, .rhino-model-actions a { padding: 8px 12px; background: #f3f3f1; font-size: 12px; }
 .rhino-model-actions button:hover, .rhino-model-actions a:hover { background: #e9e9e5; }
 .rhino-model-actions button:disabled { opacity: .45; cursor: default; }
@@ -230,6 +256,7 @@
   [src$="/social-step-stool/buttom.png"]
 ) { clip-path: inset(5% 0 0); }
 .lightbox-image[src$="/seat-at-the-table/Inspiration.jpg"] { clip-path: inset(0 0 7%); }
+.lightbox-image[src$="/seat-at-the-table/Inspiration2.jpg"] { clip-path: inset(0 0 8.55%); }
 .lightbox-count { position: absolute; left: 32px; top: 36px; color: var(--muted); font-size: 12px; line-height: 1.5; }
 .lightbox-arrow { position: absolute; top: 50%; padding: 15px; background: transparent; font-size: 25px; }
 .lightbox-previous { left: 10px; }
