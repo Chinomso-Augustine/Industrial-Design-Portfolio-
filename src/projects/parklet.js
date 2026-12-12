@@ -6,7 +6,7 @@ function image(filename) {
 
 export const parkletProject = {
   id: 'parklet-design',
-  slot: 3,
+  slot: 4,
   title: 'Parklet Design',
   category: 'Industrial design',
   summary: 'A modular streetside parklet concept designed for studying and gathering.',

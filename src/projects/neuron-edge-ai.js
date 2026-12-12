@@ -6,7 +6,7 @@ const homepage = image('NEA Homepag.png')
 
 export const neuronEdgeAiProject = {
   id: 'neuron-edge-ai',
-  slot: 6,
+  slot: 7,
   title: 'Neuron Edge AI',
   category: 'Front-end development',
   summary: 'Website build for an AI robotics startup\nI turned an unfinished WordPress concept into a responsive react website with direct CEO feedback.',

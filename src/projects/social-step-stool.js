@@ -5,7 +5,7 @@ function image(filename) {
 
 export const socialStepStoolProject = {
   id: "social-step-stool",
-  slot: 2,
+  slot: 3,
   title: "Social Step Stool",
   category: "Industrial design",
   summary:

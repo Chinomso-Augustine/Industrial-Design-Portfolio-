@@ -1,9 +1,11 @@
 import { seatAtTheTableProject } from './projects/seat-at-the-table'
+import { aduHousingProject } from './projects/adu-housing'
 import { socialStepStoolProject } from './projects/social-step-stool'
 import { parkletProject } from './projects/parklet'
 import { accessibleWaterProject } from './projects/accessible-water'
 import { studentRunClinicProject } from './projects/student-run-clinic'
 import { neuronEdgeAiProject } from './projects/neuron-edge-ai'
+import { lightShadeProject } from './projects/light-shade'
 
 function asset(path) {
   return import.meta.env.BASE_URL + "images/" + path
@@ -37,26 +39,13 @@ export const profile = {
 // Unfilled positions remain available for the projects you add later.
 export const projects = [
   seatAtTheTableProject,
+  aduHousingProject,
   socialStepStoolProject,
   parkletProject,
   accessibleWaterProject,
   studentRunClinicProject,
   neuronEdgeAiProject,
-  {
-    id: 'light-shade',
-    slot: 7,
-    title: 'Light Shade',
-    cover: asset('projects/light-shade/Lightshade perspective.png'),
-    coverAlt: 'Shade render',
-    upcoming: true,
-  },
-  {
-    id: 'adu-housing',
-    slot: 8,
-    title: 'ADU Housing',
-    cover: asset('projects/adu-housing/ADU.png'),
-    coverAlt: 'Cutaway rendering of an accessory dwelling unit showing its roof and interior layout',
-  },
+  lightShadeProject,
 ]
 
 // About images load directly from their existing folder.

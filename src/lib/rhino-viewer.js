@@ -1,9 +1,10 @@
 import * as THREE from "three";
-import { Rhino3dmLoader } from "three/addons/loaders/3DMLoader.js";
 import { TrackballControls } from "three/addons/controls/TrackballControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import rhinoScriptUrl from "rhino3dm/rhino3dm.js?url";
 import rhinoWasmUrl from "rhino3dm/rhino3dm.wasm?url";
+import RhinoLoader from "./rhino-loader";
+import { applyWorldBoxTextures } from "./rhino-world-box";
 
 function disposeObject(object) {
   const resources = new Set();
@@ -90,6 +91,7 @@ export default function mountRhinoViewer(container) {
   let radius = 0;
   let interacting = false;
   const useRenderedMaterials = container.dataset.displayMode === "rendered";
+  const worldBoxTextures = useRenderedMaterials && container.dataset.textureMapping === "world-box";
   const textureRepeat = Number(container.dataset.textureRepeat);
   const initialZoom = Math.max(Number(container.dataset.initialZoom) || 1, 0.1);
 
@@ -234,7 +236,7 @@ export default function mountRhinoViewer(container) {
     return url;
   });
   manager.onLoad = requestRender;
-  const loader = new Rhino3dmLoader(manager).setWorkerLimit(1);
+  const loader = new RhinoLoader(manager, { worldBoxTextures }).setWorkerLimit(1);
   setStatus("Loading model…");
 
   loader.load(
@@ -248,11 +250,8 @@ export default function mountRhinoViewer(container) {
       model.traverse((child) => {
         if (hiddenObjects.has(child.userData.attributes?.id) || child.isLine) child.visible = false;
       });
-      applyRhinoMaterials(model, {
-        useRenderedMaterials,
-        textureRepeat,
-        anisotropy: Math.max(1, Math.min(8, renderer.capabilities.getMaxAnisotropy())),
-      });
+      const anisotropy = Math.max(1, Math.min(8, renderer.capabilities.getMaxAnisotropy()));
+      applyRhinoMaterials(model, { useRenderedMaterials, textureRepeat, anisotropy });
       model.updateMatrixWorld(true);
       const box = new THREE.Box3();
       model.traverseVisible((child) => {
@@ -266,6 +265,7 @@ export default function mountRhinoViewer(container) {
         return;
       }
       const center = box.getCenter(new THREE.Vector3());
+      if (worldBoxTextures) applyWorldBoxTextures(model, center, anisotropy);
       const centeredModel = new THREE.Group();
       centeredModel.position.copy(center).negate();
       centeredModel.add(model);

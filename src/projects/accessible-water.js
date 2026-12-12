@@ -5,7 +5,7 @@ function image(filename) {
 
 export const accessibleWaterProject = {
   id: 'accessible-water',
-  slot: 4,
+  slot: 5,
   title: 'Accessible Water Fountain',
   category: 'Product design',
   summary: 'Retrofitting public fountains for inclusive, everyday hydration.',

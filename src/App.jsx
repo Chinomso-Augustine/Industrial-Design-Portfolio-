@@ -194,6 +194,9 @@ function About({ onOpen }) {
 
 function CaseStudySection({ section, projectId, onOpenPhoto }) {
   const headingId = `${projectId}-${section.id}`
+  const renderPhotos = (images) => images?.map((photo, index) => (
+    <Photo key={`${photo.src}-${index}`} photo={photo} className="editorial-photo" onOpen={() => onOpenPhoto(photo)} />
+  ))
   return (
     <section
       className={`case-study-section case-study-section--${section.layout || 'wide'}`}
@@ -225,9 +228,26 @@ function CaseStudySection({ section, projectId, onOpenPhoto }) {
           </table>
         )}
       </div>
+      {section.subsections?.length > 0 && (
+        <div className="case-subsections">
+          {section.subsections.map((subsection) => (
+            <div
+              key={subsection.id}
+              id={`${headingId}-${subsection.id}`}
+              className={`case-subsection${subsection.align === 'right' ? ' case-subsection--right' : ''}`}
+            >
+              <div className="case-subsection-copy">
+                <h3>{subsection.title}</h3>
+                {subsection.body && <p className="case-section-body">{subsection.body}</p>}
+              </div>
+              {subsection.images?.length > 0 && <div className="case-subsection-media">{renderPhotos(subsection.images)}</div>}
+            </div>
+          ))}
+        </div>
+      )}
       <div className="case-section-media">
         {section.model && <RhinoModel model={section.model} showTitle={section.model.title !== section.title} />}
-        {section.images?.map((photo, index) => <Photo key={`${photo.src}-${index}`} photo={photo} className="editorial-photo" onOpen={() => onOpenPhoto(photo)} />)}
+        {renderPhotos(section.images)}
       </div>
     </section>
   )
@@ -236,7 +256,11 @@ function CaseStudySection({ section, projectId, onOpenPhoto }) {
 function Project({ project, onOpen }) {
   const editorial = Boolean(project.sections?.length)
   const hero = project.hero || (project.cover ? { src: project.cover, alt: project.coverAlt || project.title } : null)
-  const gallery = editorial ? [hero, ...project.sections.flatMap((section) => section.images || [])].filter(Boolean) : project.images?.length ? project.images : hero ? [hero] : []
+  const sectionPhotos = project.sections?.flatMap((section) => [
+    ...(section.subsections?.flatMap((subsection) => subsection.images || []) || []),
+    ...(section.images || []),
+  ])
+  const gallery = editorial ? [hero, ...sectionPhotos].filter(Boolean) : project.images?.length ? project.images : hero ? [hero] : []
   const openPhoto = (photo) => onOpen(gallery, gallery.indexOf(photo))
   const nextProject = publishedProjects.length > 1 ? publishedProjects[(publishedProjects.indexOf(project) + 1) % publishedProjects.length] : null
   const metadata = project.metadata || [['Discipline', project.category], ['Year', project.year], ['Type', project.role], ['Tools', project.tools]].filter(([, value]) => value)
