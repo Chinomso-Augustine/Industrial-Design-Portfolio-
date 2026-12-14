@@ -21,11 +21,32 @@ export const lightShadeProject = {
     {
       id: 'inspiration',
       title: 'Inspiration',
+      layout: 'split',
       body: `Sharing a room with my housemate since freshmen year has its challenges especially when it comes to controlling the room light. 
       My roommate sleeps very early and studies in full brightness. While I sleep late and preferred studying with a dimmed like. To respect his sleep, I often move to
       the dinning table to finish my work. To prevent this frequent transition between rooms, I decided to create a 
       light shade that dims half of the room while keeping half bright. 
       `,
+      images: [
+        {
+          src: `${import.meta.env.BASE_URL}images/projects/light-shade/Inspo1.jpg`,
+          alt: 'Beige drum shade with a brass center cap',
+          width: 600,
+          height: 600,
+        },
+        {
+          src: `${import.meta.env.BASE_URL}images/projects/light-shade/inspo2-transparent.png`,
+          alt: 'Cream drum shade with a brushed metal mount',
+          width: 1254,
+          height: 1254,
+        },
+        {
+          src: `${import.meta.env.BASE_URL}images/projects/light-shade/Inspo3.jpg`,
+          alt: 'White dome ceiling light with dark bronze trim',
+          width: 600,
+          height: 600,
+        },
+      ],
     },
     {
       id: 'how-might-we',

@@ -182,6 +182,7 @@
 .case-cut-list tr > :last-child { text-align: right; }
 .case-section-media { display: grid; gap: 34px; min-width: 0; }
 .case-study-section--split, .case-study-section--split-reverse { display: grid; grid-template-columns: .85fr 1.15fr; gap: 9%; align-items: start; }
+.case-study-section--split:where([aria-labelledby="light-shade-inspiration"]) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 5%; }
 .case-study-section--split .case-section-copy, .case-study-section--split-reverse .case-section-copy { margin-top: 30px; margin-bottom: 0; }
 .case-study-section--split .case-section-media { width: min(100%, 440px); justify-self: end; }
 .case-study-section--split-reverse { grid-template-columns: 1.25fr .75fr; }
@@ -196,11 +197,13 @@
 }
 .case-study-section[aria-labelledby="student-run-clinic-mid-fidelity"] .photo-button { box-shadow: 0 0 0 1px #ded6e7; }
 .case-study-section--row .case-section-media,
+.case-study-section[aria-labelledby="light-shade-inspiration"] .case-section-media,
 .case-study-section[aria-labelledby="seat-at-the-table-process"] .case-section-media,
 .case-study-section[aria-labelledby="seat-at-the-table-3d-iterations"] .case-section-media {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(6px, 2vw, 20px);
 }
+.case-study-section[aria-labelledby="light-shade-inspiration"] .case-section-media { width: 100%; gap: clamp(6px, 1.4vw, 16px); }
 .case-study-section[aria-labelledby="seat-at-the-table-heading-5"] .editorial-photo:not(:has(img[src$="/seat-at-the-table/s2.png"])),
 .case-study-section[aria-labelledby="seat-at-the-table-assembling"] .editorial-photo {
   width: min(80%, 300px);
