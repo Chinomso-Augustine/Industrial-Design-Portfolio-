@@ -1,11 +1,11 @@
 import { seatAtTheTableProject } from './projects/seat-at-the-table'
 import { aduHousingProject } from './projects/adu-housing'
 import { socialStepStoolProject } from './projects/social-step-stool'
+import { lightShadeProject } from './projects/light-shade'
 import { parkletProject } from './projects/parklet'
 import { accessibleWaterProject } from './projects/accessible-water'
 import { studentRunClinicProject } from './projects/student-run-clinic'
 import { neuronEdgeAiProject } from './projects/neuron-edge-ai'
-import { lightShadeProject } from './projects/light-shade'
 
 function asset(path) {
   return import.meta.env.BASE_URL + "images/" + path
@@ -41,11 +41,11 @@ export const projects = [
   seatAtTheTableProject,
   aduHousingProject,
   socialStepStoolProject,
+  lightShadeProject,
   parkletProject,
   accessibleWaterProject,
   studentRunClinicProject,
   neuronEdgeAiProject,
-  lightShadeProject,
 ]
 
 // About images load directly from their existing folder.

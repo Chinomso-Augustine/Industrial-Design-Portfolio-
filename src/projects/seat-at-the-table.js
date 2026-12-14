@@ -4,7 +4,7 @@ export const seatAtTheTableProject = {
   id: "seat-at-the-table",
   slot: 1,
   title: "A Seat For All",
-  cover: `${imageDirectory}proj3perspective.png`,
+  cover: `${imageDirectory}perspective2.png`,
   coverAlt: "Table render",
   metadata: [
     ["Type", "Individual Class Project"],

@@ -5,7 +5,7 @@ function image(filename) {
 
 export const studentRunClinicProject = {
   id: 'student-run-clinic',
-  slot: 6,
+  slot: 7,
   title: 'Student Run Clinic',
   category: 'UI/UX design',
   summary: 'A collaborative redesign of a UC Davis student-run clinic website with research, wireframes, and high-fidelity homepage work.',
