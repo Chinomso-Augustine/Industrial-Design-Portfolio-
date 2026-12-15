@@ -67,22 +67,22 @@ export const projects = [
     tools: 'Rhino, model making',
     summary: 'Describe the problem, your design process, and the outcome.\n\nUse a blank line to start another paragraph.',
     cover: asset('projects/your-project/cover.jpg'),
-    coverAlt: 'Describe the product in the cover image',
+    coverAlt: 'Chair prototype',
     images: [
       {
         src: asset('projects/your-project/cover.jpg'),
-        alt: 'Describe the finished product',
+        alt: 'Chair prototype',
       },
       {
         src: asset('projects/your-project/process.jpg'),
-        alt: 'Describe the sketches or prototypes shown',
+        alt: 'Concept sketches',
       },
     ],
   },
 ]
 ```
 
-The `asset()` helper is already defined in `src/content.js`. It looks inside `public/images/` and supports hosting in a subfolder. Give every project a unique `id` and every image descriptive `alt` text.
+The `asset()` helper is already defined in `src/content.js`. It looks inside `public/images/` and supports hosting in a subfolder. Give every project a unique `id`. Use exactly two descriptive words for each image’s `alt` or `coverAlt` text. Run `npm run lint` to check the word count.
 
 The Work grid and project detail pages are created from this array. Set `slot` to choose a numbered position; unused positions remain “Coming soon” placeholders. Keep `socialStepStoolProject`, `parkletProject`, `accessibleWaterProject`, and `studentRunClinicProject` in the list to preserve Projects 01, 03, 04, and 06. Projects without a slot use the next available position.
 
@@ -102,7 +102,7 @@ To add more images to the gallery, put photos in `public/images/about/` and appe
 
 ```js
 export const aboutPhotos = [
-  { src: asset('about/studio.jpg'), alt: 'Working on a prototype in the studio' },
+  { src: asset('about/studio.jpg'), alt: 'Prototype assembly' },
 ]
 ```
 

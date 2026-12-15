@@ -5,7 +5,7 @@ export const aduHousingProject = {
   slot: 2,
   title: 'ADU House',
   cover: `${imageDirectory}house.png`,
-  coverAlt: 'Exterior rendering of an accessory dwelling unit with rooftop solar panels',
+  coverAlt: 'ADU exterior',
   metadata: [
     ['Type', 'Individual Class Project'],
     ['Tools', 'Rhino 3D model'],
@@ -39,19 +39,19 @@ export const aduHousingProject = {
           images: [
             {
               src: `${imageDirectory}shawo1.jpeg`,
-              alt: 'Alternating black and white diamonds in a textured surface',
+              alt: 'Diamond pattern',
               width: 1621,
               height: 2226,
             },
             {
               src: `${imageDirectory}shadwo2.jpeg`,
-              alt: 'A narrow streak of light on a dark surface',
+              alt: 'Light streak',
               width: 1014,
               height: 1405,
             },
             {
               src: `${imageDirectory}shawdo3.jpeg`,
-              alt: 'A diagonal shadow and a patch of reflected light on a paneled wall',
+              alt: 'Diagonal shadow',
               width: 1080,
               height: 1616,
             },

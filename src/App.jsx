@@ -200,6 +200,7 @@ function CaseStudySection({ section, projectId, onOpenPhoto }) {
   return (
     <section
       className={`case-study-section case-study-section--${section.layout || 'wide'}`}
+      data-section-id={headingId}
       aria-labelledby={section.title ? headingId : undefined}
       aria-label={section.title ? undefined : section.model?.title}
     >

@@ -15,73 +15,147 @@ export const lightShadeProject = {
     {
       id: 'overview',
       title: 'Overview',
+      layout: 'centered',
       body: `A light shade that improve room sharing experiences among students and those
       sharing a space by dimming half of a room while keeping the other half bright`,
     },
     {
-      id: 'inspiration',
-      title: 'Inspiration',
+      id: 'challenge',
+      title: 'The Challenge',
       layout: 'split',
-      body: `Sharing a room with my housemate since freshmen year has its challenges especially when it comes to controlling the room light. 
+      body: `Sharing a room with my housemate since freshmen year has its challenges especially when it comes to controlling the room light.
       My roommate sleeps very early and studies in full brightness. While I sleep late and preferred studying with a dimmed like. To respect his sleep, I often move to
-      the dinning table to finish my work. To prevent this frequent transition between rooms, I decided to create a 
-      light shade that dims half of the room while keeping half bright. 
-      `,
+      the dinning table to finish my work. To prevent this frequent transition between rooms, I decided to create a
+      light shade that dims half of the room while keeping half bright.`,
       images: [
         {
-          src: `${import.meta.env.BASE_URL}images/projects/light-shade/Inspo1.jpg`,
-          alt: 'Beige drum shade with a brass center cap',
-          width: 600,
-          height: 600,
-        },
-        {
-          src: `${import.meta.env.BASE_URL}images/projects/light-shade/inspo2-transparent.png`,
-          alt: 'Cream drum shade with a brushed metal mount',
-          width: 1254,
-          height: 1254,
-        },
-        {
-          src: `${import.meta.env.BASE_URL}images/projects/light-shade/Inspo3.jpg`,
-          alt: 'White dome ceiling light with dark bronze trim',
-          width: 600,
-          height: 600,
+          src: `${import.meta.env.BASE_URL}images/projects/light-shade/challenge.png`,
+          alt: 'Disturbed sleep',
+          width: 1672,
+          height: 941,
         },
       ],
     },
     {
       id: 'how-might-we',
       title: 'How Might We',
+      layout: 'centered',
       body: `How might we design a lighting product for a shared bedroom that gives one person enough light to study while the other sleeps undisturbed?`,
     },
     {
-      id: 'concept-sketches',
-      title: 'Concept Sketches',
-      body: `Mauris et ipsum sit amet augue lacinia tincidunt. Sed consequat erat nec est iaculis, a pulvinar sem mattis.`,
+      id: 'inspiration',
+      title: 'Inspiration',
+      layout: 'split',
+      body: `Studying existing light shades helped me understand the structure and forms of my design.`,
+      images: [
+        {
+          src: `${import.meta.env.BASE_URL}images/projects/light-shade/Inspo1.jpg`,
+          alt: 'Beige shade',
+          width: 600,
+          height: 600,
+        },
+        {
+          src: `${import.meta.env.BASE_URL}images/projects/light-shade/inspo2-transparent.png`,
+          alt: 'Cream shade',
+          width: 1254,
+          height: 1254,
+        },
+        {
+          src: `${import.meta.env.BASE_URL}images/projects/light-shade/Inspo3.jpg`,
+          alt: 'Dome light',
+          width: 600,
+          height: 600,
+        },
+      ],
     },
     {
-      id: '3d-iterations',
-      title: '3D Iterations',
-      body: `Aenean finibus quam quis tellus interdum aliquet. Phasellus varius enim sed leo vestibulum, vitae cursus sem sagittis.`,
+      id: 'sketches',
+      title: 'Sketches',
+      images: [
+        {
+          src: `${import.meta.env.BASE_URL}images/projects/light-shade/sketch.png`,
+          alt: 'Lampshade sketches',
+          width: 3800,
+          height: 2400,
+        },
+      ],
     },
     {
       id: '3d-model',
-      title: 'Light Shade 3D Model',
-      body: `Nunc feugiat tellus a lectus laoreet, vel bibendum risus volutpat. Nulla facilisi. Fusce sed orci non urna aliquam posuere.`,
+      title: 'Rhino Model',
+      model: {
+        title: 'Light Shade 3D Model',
+        src: `${import.meta.env.BASE_URL}images/projects/light-shade/FinishedLightShage.3dm`,
+        downloadable: false,
+        displayMode: 'rendered',
+        useFileRenderSettings: true,
+        background: '#1479C1',
+        initialZoom: 1.25,
+      },
     },
     {
       id: 'cutting-the-parts',
-      title: 'Cutting the Parts',
-      body: `Praesent molestie libero quis mi elementum, eget volutpat enim facilisis. Ut tempus turpis sit amet nisl congue fringilla.`,
+      title: 'Model Views',
+      body: 'The shade looks white from the front and black from the back. The side view reveals where the two halves meet.',
+      layout: 'grid',
+      images: [
+        ['back.png', 'Back view', 'Back', 1506],
+        ['front1.png', 'Front view', 'Front', 1506],
+
+        ['Side.png', 'Side view', 'Side', 1506],
+        ['topV.png', 'Top view', 'Top', 1506],
+
+        ['Bottom.png', 'Bottom view', 'Bottom', 1562],
+        ['Parts.png', 'Exploded view', 'Exploded View', 1502],
+      ].map(([filename, alt, caption, height]) => ({
+        src: `${import.meta.env.BASE_URL}images/projects/light-shade/${filename}`,
+        alt,
+        caption,
+        width: 2546,
+        height,
+      })),
     },
     {
       id: 'assembling',
-      title: 'Assembling',
-      body: `Etiam tincidunt magna at tellus blandit, vel aliquet leo pharetra. Curabitur ac odio commodo, dictum mauris sed, gravida nisl.`,
+      title: 'Physical Prototype',
+      layout: 'centered',
+      body: 'I 3D-printed the shade in black and white and laser-cut a wooden top plate to hold the bulb socket.',
+      images: [
+        ['p1.jpeg', 'Shade base'],
+        ['p2.jpeg', 'Shade interior'],
+        ['p3.jpeg', 'Assembled prototype'],
+
+        ['p4.jpeg', 'Separate components'],
+        ['p5.jpeg', 'Mounted bulb'],
+        ['p6.jpeg', 'Wooden plate'],
+      ].map(([filename, alt]) => ({
+        src: `${import.meta.env.BASE_URL}images/projects/light-shade/${filename}`,
+        alt,
+        width: 3024,
+        height: 4032,
+      })),
     },
+    
     {
-      id: 'final-piece',
-      title: 'Final Piece',
-      body: `Suspendisse ac massa vitae lorem sollicitudin pharetra. Cras blandit erat at nulla interdum, sed iaculis elit pellentesque.`,
+      id: 'assembling',
+      title: 'Where Split Shade Is Needed',
+      layout: 'centered',
+      body: '',
+      images: [
+        ['Situation1.png', 'HW'],
+        ['Situation2.png', 'leaving'],
+        ['Situation3.png', 'Reading'],
+
+        ['Situation4.png', 'HW2'],
+        ['Situation5.png', 'Art'],
+        ['Situation6.png', 'kid'],
+      ].map(([filename, alt]) => ({
+        src: `${import.meta.env.BASE_URL}images/projects/light-shade/${filename}`,
+        alt,
+        width: 3024,
+        height: 4032,
+      })),
     },
+   
   ],
 }

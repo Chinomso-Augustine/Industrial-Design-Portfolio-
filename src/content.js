@@ -22,7 +22,7 @@ export const profile = {
   ],
   portrait: {
     src: asset('about/Me.jpg'),
-    alt: 'Chinomso Augustine with his camera at a sports event',
+    alt: 'Chinomso Augustine',
     width: 1066,
     height: 1600,
   },
@@ -52,37 +52,37 @@ export const projects = [
 export const aboutPhotos = [
   {
     src: asset('about/Buildnig.png'),
-    alt: 'Assembling a plywood structure with a cordless drill in the workshop',
+    alt: 'Plywood assembly',
     width: 3024,
     height: 4032,
   },
   {
     src: asset('about/Stool.png'),
-    alt: 'Working on a wooden stool in the workshop',
+    alt: 'Stool construction',
     width: 3024,
     height: 4032,
   },
   {
     src: asset('about/art-01.jpg'),
-    alt: 'Finished colored illustration of a man with prison bars inside his head',
+    alt: 'Imprisoned mind',
     width: 1271,
     height: 1800,
   },
   {
     src: asset('about/backpacks.jpg'),
-    alt: 'Detailed pencil drawing of a backpack with pockets, straps, and a front buckle',
+    alt: 'Backpack sketch',
     width: 2391,
     height: 3092,
   },
   {
     src: asset('about/IMG_5653.png'),
-    alt: 'Sitting on pink wooden crates during a studio project presentation',
+    alt: 'Studio presentation',
     width: 3024,
     height: 4032,
   },
   {
     src: asset('about/IMG_6711.JPEG'),
-    alt: 'Students sitting on a colorful structure assembled from wooden crates',
+    alt: 'Crate seating',
     width: 3024,
     height: 4032,
   },
@@ -92,19 +92,19 @@ export const aboutPhotos = [
 export const aboutPhotography = [
   {
     src: asset('about/WS1.jpg'),
-    alt: 'Black-and-white portrait of a volleyball player holding the ball before a serve',
+    alt: 'Volleyball portrait',
     width: 2636,
     height: 4425,
   },
   {
     src: asset('about/WS2.jpg'),
-    alt: 'A volleyball player jumping to serve during a match',
+    alt: 'Jump serve',
     width: 2997,
     height: 5155,
   },
   {
     src: asset('about/WS3.JPG'),
-    alt: 'Black-and-white action photograph of a UC Davis volleyball player spiking at the net',
+    alt: 'Volleyball spike',
     width: 3549,
     height: 5758,
   },

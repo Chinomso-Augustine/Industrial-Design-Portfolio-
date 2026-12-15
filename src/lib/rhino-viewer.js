@@ -80,6 +80,50 @@ function createStudioEnvironment(renderer) {
   }
 }
 
+function applyFileRenderSettings(model, { scene, renderer, light, box, radius, worldBoxTextures }) {
+  const { sun, groundPlane, linearWorkflow } = model.userData.settings?.renderSettings ?? {};
+  // The world-box loader already linearizes material colors.
+  if (linearWorkflow?.preProcessColorsOn && !worldBoxTextures) {
+    const materials = new Set();
+    model.traverseVisible((part) => {
+      if (!part.isMesh) return;
+      const meshMaterials = Array.isArray(part.material) ? part.material : [part.material];
+      for (const material of meshMaterials) materials.add(material);
+    });
+    for (const material of materials) material.color.convertSRGBToLinear();
+  }
+
+  if (!sun?.enableOn || !sun.isValid) return;
+  // Rhino stores the incoming ray direction. Three positions the light at its source.
+  light.position.fromArray(sun.vector).negate().setLength(3 * radius);
+  light.intensity = Math.PI * sun.intensity;
+  const { r, g, b } = sun.light.diffuse;
+  light.color.setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
+  renderer.shadowMap.enabled = true;
+  light.castShadow = true;
+  light.shadow.mapSize.set(1024, 1024);
+  light.shadow.normalBias = radius * 0.002;
+  light.shadow.radius = 3;
+  light.shadow.camera = new THREE.OrthographicCamera(-radius, radius, radius, -radius, radius, 6 * radius);
+  // Only the camera moves, so the same shadow map works for every view.
+  light.shadow.autoUpdate = false;
+  light.shadow.needsUpdate = true;
+  model.traverseVisible((part) => {
+    if (part.isMesh) part.castShadow = part.receiveShadow = true;
+  });
+
+  if (groundPlane?.enabled && groundPlane.shadowOnly) {
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(6 * radius, 6 * radius),
+      new THREE.ShadowMaterial({ opacity: 0.22, depthWrite: false }),
+    );
+    const altitude = groundPlane.autoAltitude ? box.min.z : groundPlane.altitude;
+    floor.position.z = altitude - box.getCenter(new THREE.Vector3()).z;
+    floor.receiveShadow = true;
+    scene.add(floor);
+  }
+}
+
 export default function mountRhinoViewer(container) {
   const status = container.querySelector("[data-rhino-status]");
   const figure = container.closest("figure");
@@ -271,6 +315,9 @@ export default function mountRhinoViewer(container) {
       centeredModel.add(model);
       radius = Math.max(box.getSize(new THREE.Vector3()).length() / 2, 0.001);
       scene.add(centeredModel);
+      if (useRenderedMaterials && container.dataset.useFileRenderSettings === "true") {
+        applyFileRenderSettings(model, { scene, renderer, light, box, radius, worldBoxTextures });
+      }
       fitModel();
       setStatus("Preparing model…");
       // Finish preparing materials before showing the first interactive frame.
@@ -312,6 +359,7 @@ export default function mountRhinoViewer(container) {
     loader.dispose();
     if (loader.workerSourceURL) URL.revokeObjectURL(loader.workerSourceURL);
     disposeObject(scene);
+    light.dispose();
     environmentTarget?.dispose();
     renderer.dispose();
     renderer.forceContextLoss();
