@@ -134,7 +134,7 @@ export const aduHousingProject = {
         {
           id: 'interior-space',
           title: 'A Look Inside the house',
-          body: 'I tucked the kitchen into one corner to make room for two seats by the patterned wall. I wanted a quiet spot for conversation or meditation.',
+          body: '.',
           images: [
             ['livingRm.png', 'Living room', 2546, 1506],
             ['Interior3.png', 'Interior cutaway', 2546, 1506],
@@ -148,7 +148,8 @@ export const aduHousingProject = {
         {
           id: 'exterior-space',
           title: 'Light From Above',
-          body: 'I carried the stepped pattern from my light studies onto the roof. I varied the length of each opening to cast narrow bands of light across the rooms.',
+          body: `Using inspiration from my light and shadow studies, I created the roof 
+          to allow sunlights inside the house.`,
           images: [
             ['topview2.png', 'Roof view', 2546, 1562],
             ['front.png', 'Front cutaway', 2546, 1506],
