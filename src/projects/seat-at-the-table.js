@@ -249,7 +249,7 @@ It was an amazing experience getting my hands to work.`,      images: [
         {
           id: "finishing-the-base",
           title: "Finishing the Base",
-          body: "After a final sanding, I brushed a warm stain onto the legs to bring out the grain and contrast with the lighter seat.",
+          body: "After a final sanding, I stained the legs to bring out the grain and contrast with the lighter seat.",
           images: [
             {
               src: `${imageDirectory}s13.png`,

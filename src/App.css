@@ -204,7 +204,7 @@
 
   #adu-housing-process-modeling-process .case-subsection-media {
     grid-template-columns: minmax(3, 1fr);
-    width: min(100%, 900px);
+    width: min(100%, 1300px);
     justify-self: left;
   }
 

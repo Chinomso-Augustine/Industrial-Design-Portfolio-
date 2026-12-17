@@ -24,7 +24,7 @@ export const aduHousingProject = {
       id: 'how-might-we',
       title: 'How Might We',
       layout: 'centered',
-      body: 'How might we turn an attached garage into a light-filled home that feels spacious, is easy to move through, and offers a quiet place to meditate?',
+      body: 'How might we turn an attached garage into a light-filled home that feels spacious, is easy to move through, and offers a piece of mind?',
     },
     {
       id: 'inspiration',
@@ -118,15 +118,13 @@ export const aduHousingProject = {
       id: 'process',
       title: 'From Garage to Home',
       layout: 'left',
-      body: 'I used Rhino to project how two bedrooms, kitchen, bathroom, living rom and a storage could fit inside the garage.',
+      body: 'I used Rhino to bring my vision to life. A two bedroom, kitchen, bathroom, living room, and a storage that fits inside the garage.',
       images: [
         { src: `${imageDirectory}topview.png`, alt: 'Furnished plan', width: 2546, height: 1562 },
       ],
       subsections: [
         {
           id: 'modeling-process',
-          title: '',
-          body: 'I placed a bedroom on each side of the entry. With the furniture in place, I checked that the partitions left a clear path to the living area.',
           images: [
             ['Pro1.png', 'Exploded perspective', 1890, 1506],
             ['pro2.png', 'Exploded layout', 1890, 1506],
@@ -135,24 +133,18 @@ export const aduHousingProject = {
         },
         {
           id: 'interior-space',
-          title: 'A Place to Pause',
+          title: 'A Look Inside the house',
           body: 'I tucked the kitchen into one corner to make room for two seats by the patterned wall. I wanted a quiet spot for conversation or meditation.',
           images: [
             ['livingRm.png', 'Living room', 2546, 1506],
             ['Interior3.png', 'Interior cutaway', 2546, 1506],
             ['kitcen3.png', 'Kitchen corner', 2546, 1562],
-          ].map(([filename, alt, width, height]) => ({ src: `${imageDirectory}${filename}`, alt, width, height })),
-        },
-        {
-          id: 'private-rooms',
-          title: 'Privacy and Daylight',
-          body: 'I enclosed the bathroom beside the living area and placed windows on two walls in each bedroom. Residents can close one set of blinds for privacy and still have daylight.',
-          images: [
             ['toilet.png', 'Bathroom cutaway', 2546, 1562],
             ['rm1.png', 'First bedroom', 2546, 1562],
             ['Rm2.png', 'Second bedroom', 2546, 1562],
           ].map(([filename, alt, width, height]) => ({ src: `${imageDirectory}${filename}`, alt, width, height })),
         },
+        
         {
           id: 'exterior-space',
           title: 'Light From Above',
