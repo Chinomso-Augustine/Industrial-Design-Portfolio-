@@ -178,39 +178,41 @@
 .case-subsection-media { grid-area: media; display: grid; gap: clamp(6px, 1.2vw, 16px); }
 .case-subsection--right > .case-subsection-media { width: 92%; justify-self: center; }
 .case-subsection-media:has(> :nth-child(2)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.case-study-section:is([aria-labelledby="adu-housing-process"], [aria-labelledby="adu-housing-final"]) {
+  padding-block: 96px;
+  @media (max-width: 700px) { padding-block: 60px; }
+}
 .case-study-section[aria-labelledby="adu-housing-process"] {
+  --image-gaps: clamp(20px, 2.4vw, 36px) clamp(12px, 1.6vw, 24px);
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   align-items: center;
-  gap: clamp(36px, 6vw, 76px) 5%;
+  gap: clamp(48px, 7vw, 84px) 5%;
 
   .case-section-copy { justify-self: center; max-width: 400px; margin: 0; }
   .case-section-body { text-wrap: pretty; }
-  .case-subsections { grid-column: 1 / -1; }
+  .case-subsections { grid-column: 1 / -1; row-gap: clamp(56px, 8vw, 104px); }
   h3 { margin: 0; }
 
   .case-subsection:not(#adu-housing-process-exterior-space) {
     grid-template-areas: "copy" "media";
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(16px, 2vw, 28px);
+    gap: clamp(24px, 3vw, 40px);
 
     .case-subsection-copy { width: min(100%, 620px); }
-    .case-subsection-media { gap: clamp(12px, 1.6vw, 24px); }
-
-    @media (max-width: 520px) {
-      .case-subsection-media { grid-template-columns: minmax(0, 1fr); }
-    }
+    .case-subsection-media { gap: var(--image-gaps); }
   }
 
+  /* Match each column to its render's aspect ratio for equal heights. */
   #adu-housing-process-modeling-process .case-subsection-media {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1.255fr)) minmax(0, 2.295fr);
     width: min(100%, 1300px);
     justify-self: left;
   }
 
-  /* Match each column to its render's aspect ratio for equal heights. */
-  @media (width > 520px) {
-    #adu-housing-process-interior-space .case-subsection-media {
+  #adu-housing-process-interior-space .case-subsection-media {
+    grid-template-columns: minmax(0, 1fr);
+    @media (width > 520px) {
       grid-template-columns: repeat(2, minmax(0, 1562fr)) minmax(0, 1506fr);
     }
   }
@@ -218,7 +220,7 @@
   #adu-housing-process-exterior-space {
     grid-template-areas: none;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(12px, 1.6vw, 24px);
+    gap: var(--image-gaps);
     .case-subsection-media { display: contents; }
     .case-subsection-copy {
       grid-area: 1 / 1;
@@ -233,10 +235,15 @@
 
   @media (max-width: 700px) {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 20px;
+    row-gap: 28px;
     .case-section-copy { max-width: none; justify-self: start; }
     .case-subsections { margin-top: 16px; }
   }
+}
+.case-study-section[aria-labelledby="adu-housing-final"] {
+  --gallery-spacing: clamp(36px, 28px + 2vw, 52px);
+  .case-section-copy { margin-bottom: var(--gallery-spacing); }
+  .case-section-media { row-gap: var(--gallery-spacing); }
 }
 .case-subsection h3 { font-size: clamp(21px, 2vw, 27px); font-weight: 400; letter-spacing: -.02em; line-height: 1.25; }
 .case-subsection .case-section-body { margin-top: 12px; }

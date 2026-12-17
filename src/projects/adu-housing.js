@@ -133,8 +133,8 @@ export const aduHousingProject = {
         },
         {
           id: 'interior-space',
-          title: 'A Look Inside the house',
-          body: '.',
+          title: 'A Look Inside the House',
+          body: 'I kept the center of the home open so it’s easy to move between the living room and kitchen. In both bedrooms, I placed the windows a little high to let in daylight while preserving privacy.',
           images: [
             ['livingRm.png', 'Living room', 2546, 1506],
             ['Interior3.png', 'Interior cutaway', 2546, 1506],
@@ -160,7 +160,7 @@ export const aduHousingProject = {
     },
     {
       id: 'final',
-      title: 'Final',
+      title: 'A Home Shaped by Light',
       layout: 'grid',
       images: [
         ['house.png', 'House perspective', 2546, 1562],
