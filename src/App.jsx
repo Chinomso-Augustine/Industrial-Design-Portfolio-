@@ -229,6 +229,26 @@ function CaseStudySection({ section, projectId, onOpenPhoto }) {
           </table>
         )}
       </div>
+      {(section.images?.length > 0 || section.model || section.video) && (
+        <div className="case-section-media">
+          {section.model && <RhinoModel model={section.model} showTitle={section.model.title !== section.title} />}
+          {renderPhotos(section.images)}
+          {section.video && (
+            <video
+              className="case-section-video"
+              src={section.video.src}
+              aria-label={section.video.label}
+              width={section.video.width}
+              height={section.video.height}
+              controls
+              playsInline
+              preload="metadata"
+            >
+              <a href={section.video.src}>Watch {section.video.label}</a>
+            </video>
+          )}
+        </div>
+      )}
       {section.subsections?.length > 0 && (
         <div className="case-subsections">
           {section.subsections.map((subsection) => (
@@ -246,10 +266,6 @@ function CaseStudySection({ section, projectId, onOpenPhoto }) {
           ))}
         </div>
       )}
-      <div className="case-section-media">
-        {section.model && <RhinoModel model={section.model} showTitle={section.model.title !== section.title} />}
-        {renderPhotos(section.images)}
-      </div>
     </section>
   )
 }
@@ -258,8 +274,8 @@ function Project({ project, onOpen }) {
   const editorial = Boolean(project.sections?.length)
   const hero = project.hero || (project.cover ? { src: project.cover, alt: project.coverAlt || project.title } : null)
   const sectionPhotos = project.sections?.flatMap((section) => [
-    ...(section.subsections?.flatMap((subsection) => subsection.images || []) || []),
     ...(section.images || []),
+    ...(section.subsections?.flatMap((subsection) => subsection.images || []) || []),
   ])
   const gallery = editorial ? [hero, ...sectionPhotos].filter(Boolean) : project.images?.length ? project.images : hero ? [hero] : []
   const openPhoto = (photo) => onOpen(gallery, gallery.indexOf(photo))

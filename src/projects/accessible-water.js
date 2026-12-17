@@ -15,7 +15,6 @@ export const accessibleWaterProject = {
     ['Type', 'Group Project'],
     ['Tools', 'Rhino, Saw'],
     ['Duration', '1 yr'],
-    ['Material', 'Wood'],
   ],
   hero: {
     src: image('fountain-concept.png'),

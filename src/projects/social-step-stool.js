@@ -8,14 +8,12 @@ export const socialStepStoolProject = {
   slot: 3,
   title: "Social Step Stool",
   category: "Industrial design",
-  summary:
-    "Exploring and understanding how different types of wooden material can be joined together using different tools, joinery methods, and fasteners.",
+ 
   cover: image("perspective.png"),
   coverAlt: "Stool model",
   metadata: [
     ["Type", "Individual Class Project"],
     ["Tools", "Rhino, miter saw, drill"],
-    ["Material", "Lumber & Plywood"],
     ["Duration", "3 weeks"],
   ],
   hero: {

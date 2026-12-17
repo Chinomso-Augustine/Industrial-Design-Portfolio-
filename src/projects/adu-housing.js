@@ -9,7 +9,6 @@ export const aduHousingProject = {
   metadata: [
     ['Type', 'Individual Class Project'],
     ['Tools', 'Rhino 3D model'],
-    ['Material', 'Online Model'],
     ['Duration', '4 weeks'],
   ],
   sections: [
@@ -97,7 +96,7 @@ export const aduHousingProject = {
         ['screen2.png', 'Angled exterior', 1720, 1076],
         ['floor2.png', 'Second floor', 1523, 1212],
         ['origianlPlan.png', 'Original plan', 1523, 1212],
-        ['proposed Plan.png', 'Proposed plan', 2546, 1506],
+        ['MainFloorPlan.png', 'Proposed plan', 2546, 1506],
       ].map(([filename, alt, width, height]) => ({ src: `${imageDirectory}${filename}`, alt, width, height })),
     },
    
@@ -117,12 +116,17 @@ export const aduHousingProject = {
     
     {
       id: 'process',
-      title: 'Process',
+      title: 'From Garage to Home',
       layout: 'left',
+      body: 'I used Rhino to project how two bedrooms, kitchen, bathroom, living rom and a storage could fit inside the garage.',
+      images: [
+        { src: `${imageDirectory}topview.png`, alt: 'Furnished plan', width: 2546, height: 1562 },
+      ],
       subsections: [
         {
           id: 'modeling-process',
-          title: 'Modeling Process',
+          title: '',
+          body: 'I placed a bedroom on each side of the entry. With the furniture in place, I checked that the partitions left a clear path to the living area.',
           images: [
             ['Pro1.png', 'Exploded perspective', 1890, 1506],
             ['pro2.png', 'Exploded layout', 1890, 1506],
@@ -131,20 +135,28 @@ export const aduHousingProject = {
         },
         {
           id: 'interior-space',
-          title: 'Interior Space',
+          title: 'A Place to Pause',
+          body: 'I tucked the kitchen into one corner to make room for two seats by the patterned wall. I wanted a quiet spot for conversation or meditation.',
           images: [
+            ['livingRm.png', 'Living room', 2546, 1506],
             ['Interior3.png', 'Interior cutaway', 2546, 1506],
             ['kitcen3.png', 'Kitchen corner', 2546, 1562],
-            ['livingRm.png', 'Living room', 2546, 1506],
+          ].map(([filename, alt, width, height]) => ({ src: `${imageDirectory}${filename}`, alt, width, height })),
+        },
+        {
+          id: 'private-rooms',
+          title: 'Privacy and Daylight',
+          body: 'I enclosed the bathroom beside the living area and placed windows on two walls in each bedroom. Residents can close one set of blinds for privacy and still have daylight.',
+          images: [
+            ['toilet.png', 'Bathroom cutaway', 2546, 1562],
             ['rm1.png', 'First bedroom', 2546, 1562],
             ['Rm2.png', 'Second bedroom', 2546, 1562],
-            ['toilet.png', 'Bathroom cutaway', 2546, 1562],
-            ['topview.png', 'Interior overview', 2546, 1562],
           ].map(([filename, alt, width, height]) => ({ src: `${imageDirectory}${filename}`, alt, width, height })),
         },
         {
           id: 'exterior-space',
-          title: 'Exterior Space',
+          title: 'Light From Above',
+          body: 'I carried the stepped pattern from my light studies onto the roof. I varied the length of each opening to cast narrow bands of light across the rooms.',
           images: [
             ['topview2.png', 'Roof view', 2546, 1562],
             ['front.png', 'Front cutaway', 2546, 1506],

@@ -8,7 +8,6 @@ export const lightShadeProject = {
   metadata: [
     ['Type', 'Individual Class Project'],
     ['Tools', 'Rhino 8, 3D printer, & Laser cutter'],
-    ['Materials', '3D-printed plastic and laser cut wood'],
     ['Duration', '3 weeks'],
   ],
   sections: [
@@ -134,28 +133,32 @@ export const lightShadeProject = {
         width: 3024,
         height: 4032,
       })),
+      video: {
+        src: `${import.meta.env.BASE_URL}images/projects/light-shade/DemoV.mp4`,
+        label: 'Prototype demo',
+        width: 1920,
+        height: 1080,
+      },
     },
-    
     {
-      id: 'assembling',
+      id: 'situations',
       title: 'Where Split Shade Is Needed',
       layout: 'centered',
       body: '',
       images: [
-        ['Situation1.png', 'HW'],
-        ['Situation2.png', 'leaving'],
-        ['Situation3.png', 'Reading'],
+        ['Situation1.png', 'Evening homework'],
+        ['Situation2.png', 'Getting dressed'],
+        ['Situation3.png', 'Nighttime reading'],
 
-        ['Situation4.png', 'HW2'],
-        ['Situation5.png', 'Art'],
-        ['Situation6.png', 'kid'],
+        ['Situation4.png', 'Laptop study'],
+        ['Situation5.png', 'Desk sketching'],
+        ['Situation6.png', 'Infant care'],
       ].map(([filename, alt]) => ({
         src: `${import.meta.env.BASE_URL}images/projects/light-shade/${filename}`,
         alt,
-        width: 3024,
-        height: 4032,
+        width: 1448,
+        height: 1086,
       })),
     },
-   
   ],
 }

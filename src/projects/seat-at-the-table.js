@@ -9,7 +9,6 @@ export const seatAtTheTableProject = {
   metadata: [
     ["Type", "Individual Class Project"],
     ["Tools", "Rhino, Nail gun, Sander, Miter Saw"],
-    ["Material", "Plywood"],
     ["Duration", "3 weeks"],
   ],
   sections: [
@@ -29,7 +28,7 @@ export const seatAtTheTableProject = {
       title: "Inspiration",
       layout: "split",
       body: `I wanted to design something that communicate sharing through its structure and form but simple to construct. Something a user can easily identify
-      as a shared seating. While inspecting my surroundings for inspiration, i realized how simple but yet admiring the shape of cloud is.`,
+      as a shared seating. While inspecting my surroundings for inspiration, i realized how simple but yet directional the shape of cloud is. That drove my inspiration.`,
       images: [
         {
           src: `${imageDirectory}Inspiration.jpg`,
@@ -136,42 +135,49 @@ export const seatAtTheTableProject = {
     },
     {
       id: "heading-5",
-      title: "Cutting the Parts",
+      title: "Shaping the Seat",
       layout: "row",
-      images: [
+      body: `Before assembling my seats, I started preparing all the parts. 
+It was an amazing experience getting my hands to work.`,      images: [
         {
           src: `${imageDirectory}s2.png`,
           alt: "Wood strips",
+          caption: "Leg pieces",
           width: 4032,
           height: 3024,
         },
         {
           src: `${imageDirectory}s1.png`,
           alt: "Miter saw",
+          caption: "Cutting the legs",
           width: 3024,
           height: 4032,
         },
         {
           src: `${imageDirectory}s3.png`,
           alt: "Tracing template",
+          caption: "Tracing the shape",
           width: 3024,
           height: 4032,
         },
         {
           src: `${imageDirectory}s4.png`,
           alt: "Panel saw",
+          caption: "Cutting the shape",
           width: 3024,
           height: 4032,
         },
         {
           src: `${imageDirectory}s5.png`,
           alt: "Cutting plywood",
+          caption: "Cutting the curves",
           width: 3024,
           height: 4032,
         },
         {
           src: `${imageDirectory}s6.png`,
           alt: "Shaping edge",
+          caption: "Trimming the edges",
           width: 3024,
           height: 4032,
         },
@@ -179,62 +185,91 @@ export const seatAtTheTableProject = {
     },
     {
       id: "assembling",
-      title: "Assembling",
-      layout: "row",
-      images: [
+      title: "Bringing the Seat Together",
+      subsections: [
         {
-          src: `${imageDirectory}s7.png`,
-          alt: "Clamped plywood",
-          width: 3024,
-          height: 4032,
+          id: "layering-the-seat",
+          title: "Layering the Seat",
+          align: "right",
+          body: "I clamped the plywood layers together while the glue dried. Then I brushed glue along the curves where the legs would attach.",
+          images: [
+            {
+              src: `${imageDirectory}s7.png`,
+              alt: "Clamped plywood",
+              width: 3024,
+              height: 4032,
+            },
+            {
+              src: `${imageDirectory}s8.png`,
+              alt: "Applying glue",
+              width: 3024,
+              height: 4032,
+            },
+          ],
         },
         {
-          src: `${imageDirectory}s8.png`,
-          alt: "Checking fit",
-          width: 3024,
-          height: 4032,
+          id: "curved-legs",
+          title: "Building the Curved Legs",
+          body: "With the seat upside down, I nailed the slats along its curved edge one by one. Then I trimmed the ends level.",
+          images: [
+            {
+              src: `${imageDirectory}s9.png`,
+              alt: "Nailing slats",
+              width: 3024,
+              height: 4032,
+            },
+            {
+              src: `${imageDirectory}s10.png`,
+              alt: "Trimming slats",
+              width: 3024,
+              height: 4032,
+            },
+          ],
         },
         {
-          src: `${imageDirectory}s9.png`,
-          alt: "Nailing support",
-          width: 3024,
-          height: 4032,
+          id: "fitting-the-feet",
+          title: "Fitting the Feet",
+          align: "right",
+          body: "I sanded the ends of the slats flat, then shaped each plywood foot to match the curve of its leg.",
+          images: [
+            {
+              src: `${imageDirectory}s11.png`,
+              alt: "Sanding slats",
+              width: 3024,
+              height: 4032,
+            },
+            {
+              src: `${imageDirectory}s12.png`,
+              alt: "Spindle sanding",
+              width: 3024,
+              height: 4032,
+            },
+          ],
         },
         {
-          src: `${imageDirectory}s10.png`,
-          alt: "Drilling slats",
-          width: 3024,
-          height: 4032,
-        },
-        {
-          src: `${imageDirectory}s11.png`,
-          alt: "Trimming support",
-          width: 3024,
-          height: 4032,
-        },
-        {
-          src: `${imageDirectory}s12.png`,
-          alt: "Benchtop sanding",
-          width: 3024,
-          height: 4032,
-        },
-        {
-          src: `${imageDirectory}s13.png`,
-          alt: "Sanding base",
-          width: 3024,
-          height: 4032,
-        },
-        {
-          src: `${imageDirectory}s14.jpeg`,
-          alt: "Staining base",
-          width: 3024,
-          height: 4032,
+          id: "finishing-the-base",
+          title: "Finishing the Base",
+          body: "After a final sanding, I brushed a warm stain onto the legs to bring out the grain and contrast with the lighter seat.",
+          images: [
+            {
+              src: `${imageDirectory}s13.png`,
+              alt: "Sanding base",
+              width: 3024,
+              height: 4032,
+            },
+            {
+              src: `${imageDirectory}s14.jpeg`,
+              alt: "Staining base",
+              width: 3024,
+              height: 4032,
+            },
+          ],
         },
       ],
     },
     {
       id: "final-piece",
-      title: "Final Piece",
+      title: "A Seat to Share",
       layout: "grid",
       images: [
         {

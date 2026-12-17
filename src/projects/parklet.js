@@ -17,7 +17,6 @@ export const parkletProject = {
     ['Type', 'Industrial design + fabrication'],
     ['Tools', 'Sketching, Rhino 8, laser cutting'],
     ['Duration', '5 weeks'],
-    ['Material', 'Layered cardboard'],
   ],
   hero: {
     src: image('parklet-context.jpg'),

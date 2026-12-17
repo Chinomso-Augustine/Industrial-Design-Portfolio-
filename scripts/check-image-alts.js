@@ -14,7 +14,7 @@ function checkImages(item) {
   if (item.src) checkAlt(item.src, item.alt)
 
   for (const [key, value] of Object.entries(item)) {
-    if (key !== 'model') checkImages(value)
+    if (key !== 'model' && key !== 'video') checkImages(value)
   }
 }
 

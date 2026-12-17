@@ -108,6 +108,27 @@
 .case-study--editorial .project-header h1 { font-size: clamp(40px, 4.8vw, 68px); }
 .case-study--editorial .project-summary { max-width: 430px; color: #64645e; font-size: 18px; line-height: 1.6; }
 .case-study--editorial .project-metadata { padding-top: 8px; gap: 24px 32px; font-size: 12px; }
+.project-header:has(.project-metadata > :nth-child(3):last-child) {
+  gap: 18px 5%;
+  margin-bottom: clamp(16px, 2vw, 24px);
+
+  .project-metadata {
+    grid-template-columns: 1fr 1.5fr max-content;
+    gap: clamp(12px, 3vw, 44px);
+    padding-top: 0;
+    line-height: 1.4;
+    text-wrap: balance;
+  }
+
+  @media (width > 700px) {
+    grid-template-columns: minmax(0, 1fr) fit-content(46%);
+    .project-metadata { place-self: center end; }
+    &:has(.project-summary) .project-metadata {
+      align-self: start;
+      padding-top: clamp(18px, 2.25vw, 32px);
+    }
+  }
+}
 .editorial-photo .photo-button { background: transparent; }
 .editorial-photo .photo-button img { height: auto; object-fit: contain; }
 .case-study-hero .photo-button { aspect-ratio: 2200 / 1423; }
@@ -157,13 +178,65 @@
 .case-subsection-media { grid-area: media; display: grid; gap: clamp(6px, 1.2vw, 16px); }
 .case-subsection--right > .case-subsection-media { width: 92%; justify-self: center; }
 .case-subsection-media:has(> :nth-child(2)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.case-study-section[aria-labelledby="adu-housing-process"] .case-subsection {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "copy" "media";
-  gap: clamp(16px, 2vw, 28px);
-}
-:where(#adu-housing-process-modeling-process) > .case-subsection-media:has(> :nth-child(2)) {
-  grid-template-columns: repeat(2, minmax(0, 1.255fr)) minmax(0, 2.295fr);
+.case-study-section[aria-labelledby="adu-housing-process"] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(36px, 6vw, 76px) 5%;
+
+  .case-section-copy { justify-self: center; max-width: 400px; margin: 0; }
+  .case-section-body { text-wrap: pretty; }
+  .case-subsections { grid-column: 1 / -1; }
+  h3 { margin: 0; }
+
+  .case-subsection:not(#adu-housing-process-exterior-space) {
+    grid-template-areas: "copy" "media";
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(16px, 2vw, 28px);
+
+    .case-subsection-copy { width: min(100%, 620px); }
+    .case-subsection-media { gap: clamp(12px, 1.6vw, 24px); }
+
+    @media (max-width: 520px) {
+      .case-subsection-media { grid-template-columns: minmax(0, 1fr); }
+    }
+  }
+
+  #adu-housing-process-modeling-process .case-subsection-media {
+    grid-template-columns: minmax(3, 1fr);
+    width: min(100%, 900px);
+    justify-self: left;
+  }
+
+  /* Match each column to its render's aspect ratio for equal heights. */
+  @media (width > 520px) {
+    #adu-housing-process-interior-space .case-subsection-media {
+      grid-template-columns: repeat(2, minmax(0, 1562fr)) minmax(0, 1506fr);
+    }
+  }
+
+  #adu-housing-process-exterior-space {
+    grid-template-areas: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(12px, 1.6vw, 24px);
+    .case-subsection-media { display: contents; }
+    .case-subsection-copy {
+      grid-area: 1 / 1;
+      justify-self: center;
+      width: min(84%, 400px);
+    }
+    @media (max-width: 700px) {
+      .case-subsection-copy { grid-column: 1 / -1; width: 100%; margin-bottom: 4px; }
+      .editorial-photo:first-child { grid-column: 1 / -1; }
+    }
+  }
+
+  @media (max-width: 700px) {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 20px;
+    .case-section-copy { max-width: none; justify-self: start; }
+    .case-subsections { margin-top: 16px; }
+  }
 }
 .case-subsection h3 { font-size: clamp(21px, 2vw, 27px); font-weight: 400; letter-spacing: -.02em; line-height: 1.25; }
 .case-subsection .case-section-body { margin-top: 12px; }
@@ -182,6 +255,7 @@
 .case-cut-list tbody th { font-weight: 400; }
 .case-cut-list tr > :last-child { text-align: right; }
 .case-section-media { display: grid; gap: 34px; min-width: 0; }
+.case-section-video { grid-column: 1 / -1; width: 100%; height: auto; }
 .case-study-section--split, .case-study-section--split-reverse { display: grid; grid-template-columns: .85fr 1.15fr; gap: 9%; align-items: start; }
 .case-study-section--split:where([aria-labelledby="light-shade-inspiration"]) { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: 5%; }
 .case-study-section--split .case-section-copy, .case-study-section--split-reverse .case-section-copy { margin-top: 30px; margin-bottom: 0; }
@@ -219,6 +293,7 @@
 .case-study-section[aria-labelledby="student-run-clinic-mid-fidelity"] .photo-button { box-shadow: 0 0 0 1px #ded6e7; }
 .case-study-section--row .case-section-media,
 .case-study-section[data-section-id="light-shade-assembling"] .case-section-media,
+.case-study-section[data-section-id="light-shade-situations"] .case-section-media,
 .case-study-section[aria-labelledby="light-shade-inspiration"] .case-section-media,
 .case-study-section[aria-labelledby="seat-at-the-table-process"] .case-section-media,
 .case-study-section[aria-labelledby="seat-at-the-table-3d-iterations"] .case-section-media {
@@ -236,10 +311,51 @@
   aspect-ratio: 2546 / 1562;
   object-fit: cover;
 }
-.case-study-section[aria-labelledby="seat-at-the-table-heading-5"] .editorial-photo:not(:has(img[src$="/seat-at-the-table/s2.png"])),
-.case-study-section[aria-labelledby="seat-at-the-table-assembling"] .editorial-photo {
-  width: min(80%, 300px);
-  justify-self: center;
+.case-study-section[aria-labelledby="seat-at-the-table-heading-5"] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(6px, 2vw, 20px);
+  /* Start the grid on the right while keeping the copy and captions left-to-right. */
+  direction: rtl;
+  padding-inline-start: 5%;
+}
+.case-study-section[aria-labelledby="seat-at-the-table-heading-5"] > * { direction: ltr; }
+.case-study-section[aria-labelledby="seat-at-the-table-heading-5"] .case-section-media { display: contents; }
+.case-study-section[aria-labelledby="seat-at-the-table-heading-5"] .editorial-photo:nth-child(-n+2) { grid-column: 1; }
+.case-study-section[aria-labelledby="seat-at-the-table-heading-5"] .photo-caption { text-wrap: balance; }
+.case-study-section[aria-labelledby="seat-at-the-table-heading-5"] .case-section-copy {
+  grid-row: 2;
+  grid-column: 2 / -1;
+  place-self: start center;
+  max-width: 440px;
+  margin: 0;
+  text-align: center;
+  text-wrap: balance;
+}
+#seat-at-the-table-heading-5 { margin-inline: auto; }
+.case-study-section[aria-labelledby="seat-at-the-table-heading-5"] .case-section-body {
+  margin-top: clamp(8px, 1.5vw, 16px);
+  line-height: 1.6;
+}
+.case-study-section[aria-labelledby="seat-at-the-table-assembling"] .case-subsection-media {
+  width: 100%;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.6vw, 24px);
+}
+.case-study-section[aria-labelledby="seat-at-the-table-assembling"] .case-subsection-copy {
+  justify-self: start;
+  text-align: left;
+}
+.case-study-section[aria-labelledby="seat-at-the-table-assembling"] h3 { margin: 0; }
+@media (width > 700px) {
+  .case-study-section[aria-labelledby="seat-at-the-table-assembling"] .case-subsection-copy {
+    max-width: 330px;
+    justify-self: center;
+  }
+}
+.case-study-section[aria-labelledby="seat-at-the-table-final-piece"] .case-section-media {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(28px, 3vw, 44px) clamp(12px, 1.6vw, 24px);
 }
 .case-study-section[aria-labelledby="seat-at-the-table-3d-iterations"] .editorial-photo:first-child { grid-column: 1 / -1; }
 .editorial-photo img[src$="/seat-at-the-table/3d1.png"] {
@@ -282,11 +398,14 @@
 .case-study-section--grid-three .case-section-media { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .case-study-section--grid-three .editorial-photo { grid-column: span 2; }
 .case-study-section--grid-three .editorial-photo:nth-child(n+4) { grid-column: span 3; }
-.case-study-section[aria-labelledby="adu-housing-selected-house"] .editorial-photo:nth-child(4) { grid-column: 2 / span 2; }
-.case-study-section[aria-labelledby="adu-housing-selected-house"] .editorial-photo:nth-child(5) { grid-column: 4 / span 2; }
+.case-study-section[aria-labelledby="adu-housing-selected-house"] .case-section-media { --plan-shift: 8px; }
+.case-study-section[aria-labelledby="adu-housing-selected-house"] .editorial-photo:nth-child(4) { grid-column: 2 / span 2; translate: var(--plan-shift); }
+.case-study-section[aria-labelledby="adu-housing-selected-house"] .editorial-photo:nth-child(5) { grid-column: 4 / span 2; translate: calc(-1 * var(--plan-shift)); }
 .case-study-section[aria-labelledby="adu-housing-selected-house"] .photo-button { aspect-ratio: 4 / 3; overflow: hidden; }
 .case-study-section[aria-labelledby="adu-housing-selected-house"] .photo-button img { height: 100%; object-fit: cover; }
 .case-study-section[aria-labelledby="adu-housing-selected-house"] img[src$="/origianlPlan.png"] { object-position: center bottom; }
+.lightbox-figure:has(> img[src$="/adu-housing/MainFloorPlan.png"]) { overflow: hidden; }
+:is(.photo-button, .lightbox-figure) > img[src$="/adu-housing/MainFloorPlan.png"] { transform: scale(1.16); transform-origin: 50% 38%; }
 .case-study-section[aria-labelledby="adu-housing-selected-house"] .photo-button:has(> img[src$="/floor2.png"]) { background: #eeeae3; }
 .case-study-section[aria-labelledby="adu-housing-selected-house"] .photo-button img[src$="/floor2.png"] {
   position: absolute;
@@ -415,6 +534,7 @@
   .case-study--editorial .project-metadata { padding-top: 0; font-size: 12px; gap: 22px; }
   .case-study-overview { grid-template-columns: 1fr; gap: 25px; padding: 55px 0; }
   .case-study-overview h2, .case-section-copy h2 { font-size: 29px; max-width: 360px; }
+  #seat-at-the-table-heading-5 { font-size: min(7vw, 29px); }
   .case-overview-body p, .case-section-body, .case-section-bullets { font-size: 14px; line-height: 1.8; }
   .case-features { grid-template-columns: 1fr; gap: 23px; margin-top: 6px; padding-top: 24px; }
   .case-features dt { margin-bottom: 5px; }
@@ -429,10 +549,14 @@
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "copy" "media";
   }
-  .case-study-section[aria-labelledby="adu-housing-process"] .case-subsection-media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #adu-housing-process-modeling-process .editorial-photo:last-child { grid-column: 1 / -1; width: 90%; justify-self: center; }
   .case-section-media, .case-study-section--grid .case-section-media, .case-study-section--grid-three:where(:not([aria-labelledby="adu-housing-selected-house"])) .case-section-media { grid-template-columns: 1fr; gap: 28px; }
-  .case-study-section[aria-labelledby="adu-housing-selected-house"] .case-section-media { gap: 12px 8px; }
+  .case-study-section[aria-labelledby="adu-housing-selected-house"] .case-section-media { --plan-shift: 2px; gap: 12px 8px; }
+  .case-study-section[aria-labelledby="seat-at-the-table-final-piece"] .case-section-media {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 12px;
+  }
+  /* Separate the finished seat views from the four photos of people using it. */
+  .case-study-section[aria-labelledby="seat-at-the-table-final-piece"] .editorial-photo:is(:nth-child(5), :nth-child(6)) { margin-top: 14px; }
   .case-study-section[data-section-id="light-shade-cutting-the-parts"] .case-section-media,
   .case-study-section[aria-labelledby="social-step-stool-final-stool"] .case-section-media { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px clamp(10px, 3vw, 20px); }
   .case-study-section[aria-labelledby="social-step-stool-fabrication"] .case-section-media { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px var(--fabrication-photo-gap); }
