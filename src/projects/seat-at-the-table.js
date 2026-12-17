@@ -4,6 +4,7 @@ export const seatAtTheTableProject = {
   id: "seat-at-the-table",
   slot: 1,
   title: "A Seat For All",
+  category: "Industrial design",
   cover: `${imageDirectory}perspective2.png`,
   coverAlt: "Table render",
   metadata: [

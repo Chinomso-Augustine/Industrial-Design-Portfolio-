@@ -4,6 +4,7 @@ export const aduHousingProject = {
   id: 'adu-housing',
   slot: 2,
   title: 'ADU House',
+  category: 'Interior design',
   cover: `${imageDirectory}house.png`,
   coverAlt: 'ADU exterior',
   metadata: [
