@@ -62,7 +62,10 @@ export default function RhinoModel({ model, showTitle = true }) {
       >
         <p className="rhino-viewer-status" data-rhino-status role="status">Loading model…</p>
       </div>
-      <figcaption className="rhino-model-instructions">Drag in any direction to rotate 360° · Scroll or pinch to zoom</figcaption>
+      <figcaption className="rhino-model-instructions">
+        <span>Drag in any direction to rotate 360° · Scroll or pinch to zoom</span>
+        <noscript>Enable JavaScript to explore the interactive 3D model.</noscript>
+      </figcaption>
     </figure>
   )
 }

@@ -3,6 +3,7 @@ export const lightShadeProject = {
   slot: 4,
   title: 'Split Shade',
   category: 'Industrial design',
+  description: 'Split Shade directs light toward one side of a shared bedroom so one person can study while the other sleeps. See the Rhino model, prototype and lighting tests.',
   cover: `${import.meta.env.BASE_URL}images/projects/light-shade/Front.png`,
   coverAlt: 'Exploded view',
   metadata: [

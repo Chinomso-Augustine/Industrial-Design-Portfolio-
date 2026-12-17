@@ -15,6 +15,7 @@ export const profile = {
   name: 'Chinomso Augustine',
   greeting: 'Hi, I’m Chinomso!',
   discipline: 'Industrial design & physical experiences',
+  workSummary: 'I use Rhino to model furniture and lighting, Figma to prototype interfaces, and React to build websites.',
   email: 'chinomso.aa@gmail.com',
   about: [
     'I’m a designer working across physical products and digital experiences. I’m interested in the way objects feel, function, and fit into everyday life.',

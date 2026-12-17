@@ -5,6 +5,7 @@ export const aduHousingProject = {
   slot: 2,
   title: 'ADU House',
   category: 'Interior design',
+  description: 'A two-bedroom accessory dwelling unit designed in Rhino for a garage in Davis. Study models explore how roof openings bring daylight into the home.',
   cover: `${imageDirectory}house.png`,
   coverAlt: 'ADU exterior',
   metadata: [
@@ -106,7 +107,7 @@ export const aduHousingProject = {
       title: 'House Rhino Model',
       layout: 'centered',
       model: {
-        title: 'Seating Rhino Model',
+        title: 'House Rhino Model',
         src: `${imageDirectory}ADU Model.3dm?v=d11538023fec`,
         downloadable: false,
         displayMode: 'rendered',

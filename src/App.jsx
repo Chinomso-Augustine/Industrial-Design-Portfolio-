@@ -1,21 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { aboutPhotography, aboutPhotos, profile, projects } from './content'
+import { about, home, projectPath, publishedProjects } from './pages'
 import RhinoModel from './components/RhinoModel'
-import './App.css'
-
-const publishedProjects = projects.filter((project) => !project.upcoming)
-
-function readRoute() {
-  return window.location.hash.replace(/^#\/?/, '').replace(/\/$/, '') || 'work'
-}
-
-function findProject(route) {
-  try {
-    return route.startsWith('project/') ? publishedProjects.find((item) => item.id === decodeURIComponent(route.slice(8))) : undefined
-  } catch {
-    return undefined
-  }
-}
 
 function Navigation({ active }) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -43,10 +29,10 @@ function Navigation({ active }) {
   return (
     <header ref={headerRef} className="site-header" data-menu-open={menuOpen}>
       <nav id="site-navigation" className="site-nav" aria-label="Main navigation">
-        <a href="#/work" aria-current={active === 'work' ? 'page' : undefined} onClick={() => setMenuOpen(false)}>Work</a>
-        <a href="#/about" aria-current={active === 'about' ? 'page' : undefined} onClick={() => setMenuOpen(false)}>About</a>
+        <a href={home.path} aria-current={active === 'work' ? 'page' : undefined} onClick={() => setMenuOpen(false)}>Work</a>
+        <a href={about.path} aria-current={active === 'about' ? 'page' : undefined} onClick={() => setMenuOpen(false)}>About</a>
       </nav>
-      <a className="site-name" href="#/work" aria-label={`${profile.name}, home`} onClick={() => setMenuOpen(false)}>{profile.name}</a>
+      <a className="site-name" href={home.path} aria-label={`${profile.name}, home`} onClick={() => setMenuOpen(false)}>{profile.name}</a>
       <button
         ref={toggleRef}
         className="menu-toggle"
@@ -72,7 +58,7 @@ function Footer() {
 
   return (
     <footer className="site-footer">
-      <p>© {new Date().getFullYear()} {profile.name}</p>
+      <p suppressHydrationWarning>© {new Date().getFullYear()} {profile.name}</p>
       <a href={`mailto:${profile.email}`}>Get in touch <span aria-hidden="true">↗</span></a>
       <a href="#top" onClick={backToTop}>Back to top <span aria-hidden="true">↑</span></a>
     </footer>
@@ -80,12 +66,18 @@ function Footer() {
 }
 
 function Photo({ photo, onOpen, className = '', eager = false }) {
+  function openPreview(event) {
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    onOpen()
+  }
+
   return (
     <figure className={`photo ${className}`}>
-      <button className="photo-button" type="button" aria-label={`Enlarge: ${photo.alt}`} onClick={onOpen}>
+      <a className="photo-button" href={photo.src} aria-label={`Enlarge: ${photo.alt}`} onClick={openPreview}>
         <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
         <span className="photo-enlarge" aria-hidden="true">↗</span>
-      </button>
+      </a>
       {photo.caption && <figcaption className="photo-caption">{photo.caption}</figcaption>}
     </figure>
   )
@@ -120,7 +112,7 @@ function ProjectCard({ project, index }) {
 
   return (
     <article className="project-card" data-project-slot={index + 1} aria-label={`Project ${number}: ${project.title}`}>
-      {project.upcoming ? preview : <a className="project-link" href={`#/project/${encodeURIComponent(project.id)}`}>{preview}</a>}
+      {project.upcoming ? preview : <a className="project-link" href={projectPath(project)}>{preview}</a>}
     </article>
   )
 }
@@ -146,10 +138,15 @@ function Work() {
       <div className="project-grid">
         {slots.map((project, index) => project ? <ProjectCard key={project.id} project={project} index={index} /> : <Placeholder key={`placeholder-${index}`} index={index} />)}
       </div>
-      {!projects.length && (
+      {projects.length ? (
+        <div className="work-note">
+          <p>{profile.workSummary}</p>
+          <a className="text-link" href={`mailto:${profile.email}`}>{profile.email}</a>
+        </div>
+      ) : (
         <div className="work-note">
           <p>A space for objects, ideas, and the process behind them.<br />New projects will be here soon.</p>
-          <a className="text-link" href="#/about">A little about me <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href={about.path}>A little about me <span aria-hidden="true">↗</span></a>
         </div>
       )}
     </section>
@@ -258,7 +255,7 @@ function CaseStudySection({ section, projectId, onOpenPhoto }) {
               className={`case-subsection${subsection.align === 'right' ? ' case-subsection--right' : ''}`}
             >
               <div className="case-subsection-copy">
-                <h3>{subsection.title}</h3>
+                {subsection.title && <h3>{subsection.title}</h3>}
                 {subsection.body && <p className="case-section-body">{subsection.body}</p>}
               </div>
               {subsection.images?.length > 0 && <div className="case-subsection-media">{renderPhotos(subsection.images)}</div>}
@@ -309,7 +306,7 @@ function Project({ project, onOpen }) {
       ) : <div className="project-gallery">{gallery.map((photo, index) => <Photo key={`${photo.src}-${index}`} photo={photo} onOpen={() => onOpen(gallery, index)} />)}</div>}
       {nextProject && (
         <nav className="project-pagination" aria-label="Project navigation">
-          <a className="text-link" href={`#/project/${encodeURIComponent(nextProject.id)}`}>Next: {nextProject.title} →</a>
+          <a className="text-link" href={projectPath(nextProject)}>Next: {nextProject.title} →</a>
         </nav>
       )}
     </article>
@@ -357,51 +354,28 @@ function Lightbox({ selection, onClose, onStep }) {
   )
 }
 
-function RouteContent({ route }) {
+function RouteContent({ page }) {
   const [selection, setSelection] = useState(null)
   function onOpen(images, index) { setSelection({ images, index }) }
   function onStep(direction) {
     setSelection((current) => current ? { ...current, index: (current.index + direction + current.images.length) % current.images.length } : null)
   }
-  let page
-  if (route === 'work') page = <Work />
-  else if (route === 'about' || route === 'contact') page = <About onOpen={onOpen} />
-  else {
-    const project = findProject(route)
-    page = project ? <Project project={project} onOpen={onOpen} /> : <section className="not-found"><p className="eyebrow">404</p><h1>This page isn’t here.</h1><p>Let’s get you back to the work.</p><a className="text-link" href="#/work">View all work ↗</a></section>
-  }
-  return <>{page}<Lightbox selection={selection} onClose={() => setSelection(null)} onStep={onStep} /></>
+  let content
+  if (page === home) content = <Work />
+  else if (page === about) content = <About onOpen={onOpen} />
+  else if (page?.project) content = <Project project={page.project} onOpen={onOpen} />
+  else content = <section className="not-found"><p className="eyebrow">404</p><h1>This page isn’t here.</h1><p>Let’s get you back to the work.</p><a className="text-link" href={home.path}>View all work ↗</a></section>
+  return <>{content}<Lightbox selection={selection} onClose={() => setSelection(null)} onStep={onStep} /></>
 }
 
-function App() {
-  const [route, setRoute] = useState(readRoute)
-  const mainRef = useRef(null)
-  const previousRoute = useRef(route)
-  const isAbout = route === 'about' || route === 'contact'
-  const project = findProject(route)
-  const active = isAbout ? 'about' : route === 'work' || project ? 'work' : null
-  const pageTitle = isAbout ? 'About' : project?.title || (route === 'work' ? 'Work' : 'Page not found')
-
-  useEffect(() => {
-    const onHashChange = () => setRoute(readRoute())
-    window.addEventListener('hashchange', onHashChange)
-    return () => window.removeEventListener('hashchange', onHashChange)
-  }, [])
-
-  useEffect(() => {
-    document.title = `${pageTitle} — ${profile.name} | Industrial Design`
-    if (previousRoute.current !== route) {
-      mainRef.current?.focus({ preventScroll: true })
-      window.scrollTo({ top: 0, behavior: 'instant' })
-      previousRoute.current = route
-    }
-  }, [route, pageTitle])
+function App({ page }) {
+  const active = page === about ? 'about' : page ? 'work' : null
 
   return (
     <>
-      <a className="skip-link" href="#main" onClick={(event) => { event.preventDefault(); mainRef.current?.focus() }}>Skip to content</a>
-      <Navigation key={route} active={active} />
-      <main id="main" ref={mainRef} className="site-main" data-project-id={project?.id} tabIndex={-1}><RouteContent key={route} route={route} /></main>
+      <a className="skip-link" href="#main">Skip to content</a>
+      <Navigation active={active} />
+      <main id="main" className="site-main" data-project-id={page?.project?.id} tabIndex={-1}><RouteContent page={page} /></main>
       <Footer />
     </>
   )

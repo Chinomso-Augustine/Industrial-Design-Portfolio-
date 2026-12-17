@@ -5,8 +5,9 @@ export const seatAtTheTableProject = {
   slot: 1,
   title: "A Seat For All",
   category: "Industrial design",
+  description: "Chinomso Augustine designed a shared seat in Rhino, then built its curved legs and layered plywood seat to explore accessibility through furniture.",
   cover: `${imageDirectory}perspective2.png`,
-  coverAlt: "Table render",
+  coverAlt: "Shared seat",
   metadata: [
     ["Type", "Individual Class Project"],
     ["Tools", "Rhino, Nail gun, Sander, Miter Saw"],

@@ -8,7 +8,7 @@ export const socialStepStoolProject = {
   slot: 3,
   title: "Social Step Stool",
   category: "Industrial design",
- 
+  description: "A wooden step stool that doubles as a seat and fits into a class installation of 24 stools. Follow the process from Rhino models to woodworking and assembly.",
   cover: image("perspective.png"),
   coverAlt: "Stool model",
   metadata: [
@@ -63,6 +63,7 @@ export const socialStepStoolProject = {
       body: "Interactive Rhino model",
       layout: "centered",
       model: {
+        title: "Rhino Model",
         src: image("final Step Stool.3dm"),
         initialZoom: 1.25,
         background: "#d7e2e8",

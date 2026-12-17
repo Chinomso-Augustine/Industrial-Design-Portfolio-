@@ -1,10 +1,44 @@
 import react from '@vitejs/plugin-react'
-import { defineConfig } from 'vite'
+import { defineConfig, runnerImport } from 'vite'
 
-// https://vite.dev/config/
-export default defineConfig({
-  base: './',
-  plugins: [react()],
+const site = new URL('https://chinomso-augustine.github.io/Industrial-Design-Portfolio-/')
+
+// Use Vite's finished HTML template so every page references the same hashed assets.
+function prerenderPortfolio() {
+  return {
+    name: 'prerender-portfolio',
+    apply: 'build',
+    enforce: 'post',
+    async generateBundle(_, bundle) {
+      const entry = bundle['index.html']
+      const template = entry.source
+      const root = '<div id="root"></div>'
+      if (!template.includes(root) || !template.includes('<!--page-head-->')) {
+        throw new Error('Missing portfolio placeholders in index.html')
+      }
+      const { module } = await runnerImport('./src/prerender.jsx', { base: site.pathname })
+      const pages = module.renderPages(site)
+      for (const { file, head, body } of pages) {
+        const html = template
+          .replace('<!--page-head-->', () => head)
+          .replace(root, () => `<div id="root">${body}</div>`)
+        if (file === 'index.html') entry.source = html
+        else this.emitFile({ type: 'asset', fileName: file, source: html })
+      }
+
+      const urls = pages.map(({ url }) => `  <url><loc>${url}</loc></url>`).join('\n')
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sitemap.xml',
+        source: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`,
+      })
+    },
+  }
+}
+
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === 'build' || isPreview ? site.pathname : '/',
+  plugins: [react(), prerenderPortfolio()],
   optimizeDeps: {
     // The Rhino viewer is loaded on demand, so prepare its dependencies at startup.
     include: [
@@ -14,4 +48,4 @@ export default defineConfig({
       'three/addons/environments/RoomEnvironment.js',
     ],
   },
-})
+}))

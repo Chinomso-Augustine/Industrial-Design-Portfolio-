@@ -12,18 +12,9 @@ npm run dev
 
 Open **http://localhost:5173/**, using the URL Vite prints if that port is occupied. If dependencies are missing on a new machine, run `npm install` first.
 
-- Work: `/#/work` (also the homepage)
-- About: `/#/about`
-- Contact alias: `/#/contact`
-- Individual projects: `/#/project/your-project-id`
+The homepage is at `/`, the About page is at `/about/`, and each project has a page at `/project/your-project-id/`. Existing links such as `/#/project/adu-housing`, `/#/work`, `/#/about` and `/#/contact` still work when JavaScript is enabled.
 
-Social Step Stool is **Project 01**, at `/#/project/social-step-stool`. It uses the same case-study layout as the other projects, with temporary copy in `src/projects/social-step-stool.js`. Add its photos to `public/images/projects/social-step-stool/`; `perspective.png` is already there and supplies the cover and hero image. Add photo entries to the relevant section’s `images` array when ready.
-
-Parklet Design is **Project 03**, at `/#/project/parklet-design`. Its case-study text is in `src/projects/parklet.js` and its independent image copies are in `public/images/projects/parklet/`.
-
-Accessible Water Fountain is **Project 04**, at `/#/project/accessible-water`. Its case study is copied from the UI/UX portfolio into `src/projects/accessible-water.js`, with independent, optimized images in `public/images/projects/accessible-water/`.
-
-Student Run Clinic is **Project 06**, at `/#/project/student-run-clinic`. Its content is copied from the UI/UX portfolio into `src/projects/student-run-clinic.js`, using the Industrial case-study layout. All 20 project images have independent copies in `public/images/projects/student-run-clinic/`.
+Use the production preview below to inspect the generated HTML with JavaScript disabled. The development server renders React in the browser.
 
 ## Interactive Rhino models
 
@@ -84,7 +75,7 @@ export const projects = [
 
 The `asset()` helper is already defined in `src/content.js`. It looks inside `public/images/` and supports hosting in a subfolder. Give every project a unique `id`. Use exactly two descriptive words for each image’s `alt` or `coverAlt` text. Run `npm run lint` to check the word count.
 
-The Work grid and project detail pages are created from this array. Set `slot` to choose a numbered position; unused positions remain “Coming soon” placeholders. Keep `socialStepStoolProject`, `parkletProject`, `accessibleWaterProject`, and `studentRunClinicProject` in the list to preserve Projects 01, 03, 04, and 06. Projects without a slot use the next available position.
+The Work grid and project detail pages are created from this array. Set `slot` to choose a numbered position. Projects without a slot use the next available position. Keep the `id` stable so shared links continue to work. Add a short `description` for search and link previews, or use the existing `summary` or first overview paragraph. Setting `upcoming: true` keeps a project out of the sitemap and skips page generation.
 
 A project page includes the title, summary, metadata, image gallery, and a link to the next project. Parklet also uses `overview` and `sections` to arrange its story into wide images, paired photographs, and text beside images. Click any image to enlarge it; use the arrow keys to browse the full case study and Escape to close.
 
@@ -109,10 +100,9 @@ export const aboutPhotos = [
 ## Files
 
 - `src/content.js`: personal details, projects, and About photos.
-- `src/projects/social-step-stool.js`: Project 01, with temporary copy and image arrays ready for new photos.
-- `src/projects/parklet.js`: Project 03, including the overview, process, fabrication, and final result.
-- `src/projects/accessible-water.js`: Project 04, including the concept, ideation, prototypes, validation, and team.
-- `src/projects/student-run-clinic.js`: Project 06, including the team, research, wireframes, design iterations, and presentation.
+- `src/projects/` contains the individual case studies and their image lists.
+- `src/pages.js` defines the shared page URLs, titles and descriptions.
+- `src/prerender.jsx` renders the page content, sharing metadata and structured data.
 - `src/App.jsx`: navigation, pages, project templates, and image preview.
 - `src/App.css`: layout and responsive styles.
 - `src/index.css`: typography, colors, and global styles.
@@ -125,6 +115,8 @@ npm run build
 npm run preview
 ```
 
-Vite creates `dist/` for static hosting. Hash navigation works without server rewrite rules.
+The build generates a complete HTML document for the homepage, About page and every published project. It also writes `dist/sitemap.xml`. The postbuild check verifies the pages, links and metadata before deployment. In the preview, use the printed URL including `/Industrial-Design-Portfolio-/`.
+
+The `site` URL in `vite.config.js` controls asset paths, canonical links and sitemap URLs. Update it if the published address changes. React adds the gallery, mobile menu and interactive models to the existing HTML when JavaScript runs.
 
 In the repository's **Settings → Pages**, set the publishing source to **GitHub Actions**. The **Deploy to GitHub Pages** workflow builds and publishes `dist/` on pushes to `main`. You can also run it from the **Actions** tab.
