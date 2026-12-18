@@ -171,6 +171,11 @@ function About({ onOpen }) {
               ))}
               <a className="email-link text-link" href={`mailto:${profile.email}`}>{profile.email}</a>
             </div>
+            <div className="software-logos" role="group" aria-label="Software I use">
+              {profile.software.map(({ src, alt }) => (
+                <img key={src} src={src} alt={alt} title={alt} width="42" height="42" />
+              ))}
+            </div>
           </div>
         </div>
         {profile.portrait && <Photo photo={profile.portrait} className="about-portrait" eager onOpen={() => onOpen(photos, 0)} />}
@@ -234,6 +239,7 @@ function CaseStudySection({ section, projectId, onOpenPhoto }) {
             <video
               className="case-section-video"
               src={section.video.src}
+              poster={section.video.poster}
               aria-label={section.video.label}
               width={section.video.width}
               height={section.video.height}

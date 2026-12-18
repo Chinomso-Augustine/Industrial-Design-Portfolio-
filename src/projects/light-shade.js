@@ -136,23 +136,21 @@ export const lightShadeProject = {
       })),
       video: {
         src: `${import.meta.env.BASE_URL}images/projects/light-shade/DemoV.mp4`,
-        label: 'Prototype demo',
+        poster: `${import.meta.env.BASE_URL}images/projects/light-shade/demo-poster.jpg`,
+        label: 'Split Shade prototype lighting a desk beside a dimly lit bed',
         width: 1920,
         height: 1080,
       },
     },
     {
       id: 'situations',
-      title: 'Where Split Shade Is Needed',
+      title: 'One Room, Two Routines',
       layout: 'centered',
-      body: '',
+      body: 'With Split Shade, anyone can share a room with little to no lighting issues.',
       images: [
-        ['Situation1.png', 'Evening homework'],
-        ['Situation2.png', 'Getting dressed'],
-        ['Situation3.png', 'Nighttime reading'],
-
         ['Situation4.png', 'Laptop study'],
         ['Situation5.png', 'Desk sketching'],
+        ['Situation2.png', 'Getting dressed'],
         ['Situation6.png', 'Infant care'],
       ].map(([filename, alt]) => ({
         src: `${import.meta.env.BASE_URL}images/projects/light-shade/${filename}`,

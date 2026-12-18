@@ -8,7 +8,6 @@ export const studentRunClinicProject = {
   slot: 7,
   title: 'Student Run Clinic',
   category: 'UI/UX design',
-  summary: 'A collaborative redesign of a UC Davis student-run clinic website with research, wireframes, and high-fidelity homepage work.',
   cover: image('HeroImage.png'),
   coverAlt: 'Clinic redesign',
   coverPosition: 'center top',
@@ -16,7 +15,6 @@ export const studentRunClinicProject = {
     ['Type', 'Collaborative Website Redesign'],
     ['Tools', 'Figma'],
     ['Duration', '2 months'],
-    ['Team', '#Include Davis'],
   ],
   hero: {
     src: image('HeroImage.png'),
@@ -26,6 +24,7 @@ export const studentRunClinicProject = {
   },
   overview: {
     title: 'Redesigning a student-run clinic website.',
+    layout: 'centered',
     paragraphs: [
       'A redesigned website for Juvenile Caduceus Clinic, a student-run clinic at UC Davis that aims to deliver high-quality care and assistance to the underprivileged youth and older adolescents.',
       'I was responsible for creating the Home page from start to end alongside the #include Davis design team and design leads.',

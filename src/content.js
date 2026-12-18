@@ -34,6 +34,12 @@ export const profile = {
     },
     { label: 'Instagram', url: 'https://www.instagram.com/chino_clickss/' },
   ],
+  software: [
+    { src: asset('about/logo1.png'), alt: 'Rhino 3D' },
+    { src: asset('about/logo2.jpeg'), alt: 'Adobe Illustrator' },
+    { src: asset('about/logo3.png'), alt: 'Blender 3D' },
+    { src: asset('about/logo4.png'), alt: 'Vizcom AI' },
+  ],
 }
 
 // The slot property places a project in a numbered position in the Work grid.
