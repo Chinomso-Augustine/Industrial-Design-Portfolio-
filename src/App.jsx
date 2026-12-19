@@ -106,7 +106,13 @@ function ProjectCard({ project, index }) {
         <span className="project-card-number" aria-hidden="true">{number}</span>
         {!project.upcoming && <span className="project-open" aria-hidden="true">View project ↗</span>}
       </div>
-      <div className="project-caption"><h2>{project.title}</h2><span>{project.upcoming ? 'Coming soon' : project.category}</span></div>
+      <div className="project-caption">
+        <h2>{project.title}</h2>
+        <span>
+          {project.upcoming ? 'Coming soon' : project.category}
+          {project.dates && <small className="project-dates">{project.dates}</small>}
+        </span>
+      </div>
     </>
   )
 
@@ -140,7 +146,6 @@ function Work() {
       </div>
       {projects.length ? (
         <div className="work-note">
-          <p>{profile.workSummary}</p>
           <a className="text-link" href={`mailto:${profile.email}`}>{profile.email}</a>
         </div>
       ) : (

@@ -15,7 +15,6 @@ export const profile = {
   name: 'Chinomso Augustine',
   greeting: 'Hi, I’m Chinomso!',
   discipline: 'Industrial design & physical experiences',
-  workSummary: 'I use Rhino to model furniture and lighting, Figma to prototype interfaces, and React to build websites.',
   email: 'chinomso.aa@gmail.com',
   about: [
     'I’m a designer working across physical products and digital experiences. I’m interested in the way objects feel, function, and fit into everyday life.',
@@ -39,6 +38,8 @@ export const profile = {
     { src: asset('about/logo2.jpeg'), alt: 'Adobe Illustrator' },
     { src: asset('about/logo3.png'), alt: 'Blender 3D' },
     { src: asset('about/logo4.png'), alt: 'Vizcom AI' },
+    { src: asset('about/Figma.jpeg'), alt: 'Figma logo' },
+    { src: asset('about/Procreate_icon.png'), alt: 'Procreate logo' },
   ],
 }
 

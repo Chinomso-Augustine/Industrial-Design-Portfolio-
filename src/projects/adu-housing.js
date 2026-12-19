@@ -4,6 +4,7 @@ export const aduHousingProject = {
   id: 'adu-housing',
   slot: 2,
   title: 'ADU House',
+  dates: '9/26 – 11/26',
   category: 'Interior design',
   description: 'A two-bedroom accessory dwelling unit designed in Rhino for a garage in Davis. Study models explore how roof openings bring daylight into the home.',
   cover: `${imageDirectory}house.png`,
@@ -18,15 +19,16 @@ export const aduHousingProject = {
       id: 'overview',
       title: 'Overview',
       layout: 'left',
-      body: `For my Interior Design final, we were challenged to select an attached garage around Davis 
-      and redesign the interior structure into an Accessory Dwelling Unit. My goal was to create a spacious 
-      space for meditation and easy to navigate with many natural light. `,
+      body: `For my Interior Design final, we were challenged to select an attached garage in 
+      Davis and redesign its interior into an Accessory Dwelling Unit. 
+      My goal was to create a serene, spacious environment that is easy 
+      to navigate and filled with natural light.`
     },
     {
       id: 'how-might-we',
       title: 'How Might We',
       layout: 'centered',
-      body: 'How might we turn an attached garage into a light-filled home that feels spacious, is easy to move through, and offers a piece of mind?',
+      body: 'How might we turn an attached garage into a light-filled home that feels spacious, is easy to move through, and offers a peace of mind?',
     },
     {
       id: 'inspiration',
@@ -36,7 +38,7 @@ export const aduHousingProject = {
         {
           id: 'observing-light-and-shadow',
           title: 'Observing Light and Shadow',
-          body: 'Observing my environment and its patterns, textures, and forms inspired the shape I explored. I studied the lights and shadows creating by my surroundings.',
+          body: 'Observing my environment and its patterns, textures, and forms inspired the shape I explored. I studied the light and shadow created by my surrounding.',
           images: [
             {
               src: `${imageDirectory}shawo1.jpeg`,
@@ -62,7 +64,7 @@ export const aduHousingProject = {
           id: 'translating-my-observation',
           title: 'Translating my Observation',
           align: 'right',
-          body: 'Then translated my observation into a physical model, analyzing how differnt light direction affect the interior space',
+          body: 'I then translated my observations into a physical model, analyzing how different light directions affect the interior space.',
           images: [
             ['Insp1.jpeg', 'Spotlit model'],
             ['Insp2.jpeg', 'Angled light'],
@@ -91,8 +93,7 @@ export const aduHousingProject = {
       id: 'selected-house',
       title: 'Selected House',
       layout: 'grid-three',
-      body: `After exploring houses around Davis, I came across a building that meet the requirement
-      and selected it. .`,
+      body: `After exploring houses around Davis, I came across a building that met the requirement and selected it.`,
       images: [
         ['screen1.png', 'House front', 1982, 1054],
         ['screen2.png', 'Angled exterior', 1720, 1076],
@@ -120,7 +121,7 @@ export const aduHousingProject = {
       id: 'process',
       title: 'From Garage to Home',
       layout: 'left',
-      body: 'I used Rhino to bring my vision to life. A two bedroom, kitchen, bathroom, living room, and a storage that fits inside the garage.',
+      body: 'I used Rhino to bring my vision to life, fitting two bedrooms, a kitchen, a bathroom, a living room, and storage inside the garage.',
       images: [
         { src: `${imageDirectory}topview.png`, alt: 'Furnished plan', width: 2546, height: 1562 },
       ],
@@ -150,8 +151,8 @@ export const aduHousingProject = {
         {
           id: 'exterior-space',
           title: 'Light From Above',
-          body: `Using inspiration from my light and shadow studies, I created the roof 
-          to allow sunlights inside the house.`,
+          body: `Using inspiration from my light and shadow studies, I designed the roof to allow sunlight inside the house
+.`,
           images: [
             ['topview2.png', 'Roof view', 2546, 1562],
             ['front.png', 'Front cutaway', 2546, 1506],
@@ -170,6 +171,11 @@ export const aduHousingProject = {
         ['axion1.png', 'Exploded exterior', 2546, 1506],
         ['axon2.png', 'Exploded assembly', 2546, 1506],
       ].map(([filename, alt, width, height]) => ({ src: `${imageDirectory}${filename}`, alt, width, height })),
+    },
+    {
+      id: 'reflection',
+      title: 'Reflection',
+      body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
     },
   ],
 }

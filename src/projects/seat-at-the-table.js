@@ -4,6 +4,7 @@ export const seatAtTheTableProject = {
   id: "seat-at-the-table",
   slot: 1,
   title: "A Seat For All",
+  dates: "11/26 – 12/26",
   category: "Industrial design",
   description: "Chinomso Augustine designed a shared seat in Rhino, then built its curved legs and layered plywood seat to explore accessibility through furniture.",
   cover: `${imageDirectory}perspective2.png`,
@@ -29,8 +30,12 @@ export const seatAtTheTableProject = {
       id: "inspiration",
       title: "Inspiration",
       layout: "split",
-      body: `I wanted to design something that communicate sharing through its structure and form but simple to construct. Something a user can easily identify
-      as a shared seating. While inspecting my surroundings for inspiration, i realized how simple but yet directional the shape of cloud is. That drove my inspiration.`,
+      body: `I wanted to design something that communicates sharing through its structure and form while 
+      remaining simple to construct—something users can easily recognize as shared seating. 
+      While looking to my surroundings for inspiration, I noticed how 
+      simple yet directional the shape of a cloud is, and that became the 
+      foundation for my design.
+`,
       images: [
         {
           src: `${imageDirectory}Inspiration.jpg`,
@@ -323,6 +328,11 @@ It was an amazing experience getting my hands to work.`,      images: [
           height: 4032,
         },
       ],
+    },
+    {
+      id: "reflection",
+      title: "Reflection",
+      body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
     },
   ],
 };

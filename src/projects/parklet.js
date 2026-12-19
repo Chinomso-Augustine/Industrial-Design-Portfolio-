@@ -8,14 +8,15 @@ export const parkletProject = {
   id: 'parklet-design',
   slot: 5,
   title: 'Parklet Design',
+  dates: '5/25 – 6/25',
   category: 'Industrial design',
-  summary: 'A modular streetside parklet concept designed for studying and gathering.',
+  description: 'A modular streetside parklet concept designed for studying and gathering.',
   cover: image('parklet-context.jpg'),
   coverAlt: 'Parklet rendering',
   coverPosition: '65% center',
   metadata: [
-    ['Type', 'Industrial design + fabrication'],
-    ['Tools', 'Sketching, Rhino 8, laser cutting'],
+    ['Type', 'Group Project'],
+    ['Tools', 'Rhino 8 and laser cutting'],
     ['Duration', '5 weeks'],
   ],
   hero: {
@@ -24,24 +25,18 @@ export const parkletProject = {
     width: 2200,
     height: 1423,
   },
-  overview: {
-    title: 'An additional study space for students.',
-    paragraphs: [
-      'Have you ever visited your favorite coffee shop to study, only to realize there’s no space left and wish you could create more? When an opportunity to design additional seating for a public space came up in my design class, I convinced my team to focus on Temple Coffee in Downtown Davis, my favorite study spot.',
-      'Using Rhino 8 for 3D modeling, my team and I designed a cardboard structure that provides seating and shade while feeling architectural.',
-    ],
-    features: [
-      { title: 'Seating', body: 'Layered surfaces support individual studying and small-group collaboration.' },
-      { title: 'Accessibility', body: 'A clear circulation path keeps the sidewalk edge open and approachable.' },
-      { title: 'Experience', body: 'Rhythmic ribs create shade, enclosure, and a stronger street presence.' },
-    ],
-  },
   sections: [
     {
+      id: 'overview',
+      title: 'Overview',
+      layout: 'left',
+      body: 'Temple Coffee in downtown Davis is my favorite place to study, but finding a seat can be a challenge. When our design class took on a public seating project, I convinced my team to design a parklet outside the café. We used Rhino 8 to model a series of cardboard ribs that shade the seating area. The layered seats give students room to work alone or in small groups while keeping the sidewalk clear.',
+    },
+    {
       id: 'sketching',
-      title: 'Sketching the spatial language.',
-      body: 'Each member started with individual sketches exploring different ideas. Some of my sketches were inspired by objects around me, such as my mouse. After modeling our top three concepts, we selected one to develop further.',
-      layout: 'split',
+      title: 'Inspiration',
+      body: 'We each started by sketching our own ideas. The curves of my computer mouse inspired some of my early sketches. We modeled our three favorite concepts and chose one to develop together.',
+      layout: 'split-reverse',
       images: [
         { src: image('concept-sketches.jpg'), alt: 'Concept sketches', width: 1245, height: 2200 },
       ],
@@ -54,6 +49,7 @@ export const parkletProject = {
       model: {
         title: 'Parklet — interactive Rhino model',
         src: image('DES51Parklet RhinoFile.3dm'),
+        downloadable: false,
         initialZoom: 1.25,
         background: '#d7e2e8',
       },
@@ -90,6 +86,11 @@ export const parkletProject = {
         { src: image('final-prototype-02.jpg'), alt: 'Prototype angle', width: 1650, height: 2200 },
         { src: image('scale-model.jpg'), alt: 'Scale model', width: 2200, height: 1650 },
       ],
+    },
+    {
+      id: 'reflection',
+      title: 'Reflection',
+      body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
     },
   ],
 }

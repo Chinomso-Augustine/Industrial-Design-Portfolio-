@@ -7,6 +7,7 @@ export const studentRunClinicProject = {
   id: 'student-run-clinic',
   slot: 7,
   title: 'Student Run Clinic',
+  dates: '3/26',
   category: 'UI/UX design',
   cover: image('HeroImage.png'),
   coverAlt: 'Clinic redesign',

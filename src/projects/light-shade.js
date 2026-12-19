@@ -2,6 +2,7 @@ export const lightShadeProject = {
   id: 'light-shade',
   slot: 4,
   title: 'Split Shade',
+  dates: '11/26',
   category: 'Industrial design',
   description: 'Split Shade directs light toward one side of a shared bedroom so one person can study while the other sleeps. See the Rhino model, prototype and lighting tests.',
   cover: `${import.meta.env.BASE_URL}images/projects/light-shade/Front.png`,
@@ -158,6 +159,11 @@ export const lightShadeProject = {
         width: 1448,
         height: 1086,
       })),
+    },
+    {
+      id: 'reflection',
+      title: 'Reflection',
+      body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
     },
   ],
 }

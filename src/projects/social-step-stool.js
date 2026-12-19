@@ -7,6 +7,7 @@ export const socialStepStoolProject = {
   id: "social-step-stool",
   slot: 3,
   title: "Social Step Stool",
+  dates: "9/26",
   category: "Industrial design",
   description: "A wooden step stool that doubles as a seat and fits into a class installation of 24 stools. Follow the process from Rhino models to woodworking and assembly.",
   cover: image("perspective.png"),
@@ -180,7 +181,7 @@ export const socialStepStoolProject = {
     {
       id: "final-design",
       title: "Class Installation",
-      body: `Bringing all the stool together to create patterns, shapes, and forms was really fun. I took the initiative to start arranging all the stools into a step.`,
+      body: `Bringing all the stools together to explore different patterns, shapes, and forms was a great experience. I took the initiative to arrange them into a stepped formation.`,
       layout: "row",
       images: [
         {

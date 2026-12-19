@@ -20,7 +20,7 @@ Use the production preview below to inspect the generated HTML with JavaScript d
 
 Social Step Stool’s “Sketches and ideas” section displays `public/images/projects/social-step-stool/final Step Stool.3dm` in the same interactive viewer, with room to rotate, zoom, reset, expand to full screen, or download the model.
 
-Parklet’s “Translating the concept into Rhino” section displays `public/images/projects/parklet/DES51Parklet RhinoFile.3dm` in an interactive Three.js viewer, with a closer initial view and a blue-gray background. Drag to rotate, scroll or pinch to zoom, reset the view, expand to full screen, or download the Rhino file. The model loads when the section approaches the viewport.
+Parklet’s “Translating the concept into Rhino” section displays `public/images/projects/parklet/DES51Parklet RhinoFile.3dm` in an interactive Three.js viewer, with a closer initial view and a blue-gray background. Drag to rotate, scroll or pinch to zoom, reset the view, or expand to full screen. The model loads when the section approaches the viewport. Setting `downloadable: false` hides the download link.
 
 To add a Rhino model to another case-study section, put its `.3dm` file in that project’s asset folder and add a `model` object alongside the section’s text:
 
@@ -77,7 +77,7 @@ The `asset()` helper is already defined in `src/content.js`. It looks inside `pu
 
 The Work grid and project detail pages are created from this array. Set `slot` to choose a numbered position. Projects without a slot use the next available position. Keep the `id` stable so shared links continue to work. Add a short `description` for search and link previews, or use the existing `summary` or first overview paragraph. Setting `upcoming: true` keeps a project out of the sitemap and skips page generation.
 
-A project page includes the title, summary, metadata, image gallery, and a link to the next project. Parklet also uses `overview` and `sections` to arrange its story into wide images, paired photographs, and text beside images. Click any image to enlarge it; use the arrow keys to browse the full case study and Escape to close.
+A project page includes the title, optional summary, metadata, image gallery, and a link to the next project. Parklet uses `sections` for its Overview, Inspiration, interactive model, and galleries. Click any image to enlarge it. Use the arrow keys to browse the full case study and Escape to close.
 
 The example is documentation only. The portfolio contains no sample projects presented as your work.
 

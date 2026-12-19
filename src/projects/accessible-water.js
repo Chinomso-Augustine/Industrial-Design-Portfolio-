@@ -7,6 +7,7 @@ export const accessibleWaterProject = {
   id: 'accessible-water',
   slot: 6,
   title: 'Accessible Water Fountain',
+  dates: '9/24 – 4/25',
   category: 'Product design',
   summary: 'Retrofitting public fountains for inclusive, everyday hydration.',
   cover: image('fountain-concept.png'),
