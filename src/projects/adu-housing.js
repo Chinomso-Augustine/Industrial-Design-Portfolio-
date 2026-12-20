@@ -4,7 +4,6 @@ export const aduHousingProject = {
   id: 'adu-housing',
   slot: 2,
   title: 'ADU House',
-  dates: '9/26 – 11/26',
   category: 'Interior design',
   description: 'A two-bedroom accessory dwelling unit designed in Rhino for a garage in Davis. Study models explore how roof openings bring daylight into the home.',
   cover: `${imageDirectory}house.png`,
@@ -12,7 +11,7 @@ export const aduHousingProject = {
   metadata: [
     ['Type', 'Individual Class Project'],
     ['Tools', 'Rhino 3D model'],
-    ['Duration', '4 weeks'],
+    ['Duration', '4 weeks', '9/26 – 11/26'],
   ],
   sections: [
     {
@@ -175,7 +174,7 @@ export const aduHousingProject = {
     {
       id: 'reflection',
       title: 'Reflection',
-      body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+      body: `This project was an incredible opportunity to advance my knowledge of Rhino 8. Before this project, I had a basic understanding of Rhino, but throughout the process, I learned how to manipulate lighting to achieve my desired render, apply materials to create photorealistic visuals, and organize my layers for a more efficient workflow. Every step of the design process was an opportunity to learn something new. I really liked putting myself in the users' shoes to understand how they might navigate the space. Most importantly, I learned that designing a space is not just about how it looks, but also about how it feels, functions, and accommodates the people who use it.`,
     },
   ],
 }

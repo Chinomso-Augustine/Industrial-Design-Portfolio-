@@ -56,8 +56,32 @@ export const projects = [
   neuronEdgeAiProject,
 ]
 
-// About images load directly from their existing folder.
+// Reuse the original project photos at the start of the studio gallery.
 export const aboutPhotos = [
+  {
+    src: asset('projects/seat-at-the-table/s3.png'),
+    alt: 'Tracing template',
+    width: 3024,
+    height: 4032,
+  },
+  {
+    src: asset('projects/seat-at-the-table/s6.png'),
+    alt: 'Trimming edges',
+    width: 3024,
+    height: 4032,
+  },
+  {
+    src: asset('projects/seat-at-the-table/s13.png'),
+    alt: 'Sanding base',
+    width: 3024,
+    height: 4032,
+  },
+  {
+    src: asset('projects/seat-at-the-table/demo1.jpeg'),
+    alt: 'Crossed legs',
+    width: 3024,
+    height: 4032,
+  },
   {
     src: asset('about/Buildnig.png'),
     alt: 'Plywood assembly',

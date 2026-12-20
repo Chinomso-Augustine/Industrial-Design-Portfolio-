@@ -4,7 +4,6 @@ export const seatAtTheTableProject = {
   id: "seat-at-the-table",
   slot: 1,
   title: "A Seat For All",
-  dates: "11/26 – 12/26",
   category: "Industrial design",
   description: "Chinomso Augustine designed a shared seat in Rhino, then built its curved legs and layered plywood seat to explore accessibility through furniture.",
   cover: `${imageDirectory}perspective2.png`,
@@ -12,7 +11,7 @@ export const seatAtTheTableProject = {
   metadata: [
     ["Type", "Individual Class Project"],
     ["Tools", "Rhino, Nail gun, Sander, Miter Saw"],
-    ["Duration", "3 weeks"],
+    ["Duration", "3 weeks", "11/26 – 12/26"],
   ],
   sections: [
     {
@@ -332,7 +331,7 @@ It was an amazing experience getting my hands to work.`,      images: [
     {
       id: "reflection",
       title: "Reflection",
-      body: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.",
+      body: "Building a full-scale seat was a big step forward in my design journey, and I enjoyed every part of the process, from sketching and modeling to construction. I was so invested in the project that I chose to stay in Davis over Thanksgiving break to make sure I had enough time to bring my vision to life. Throughout the construction process, I learned to use new tools like the nail gun, improve my clamping techniques, and explore different ways to solve technical challenges. I also discovered how much I enjoy working with my hands and creating physical products that allow me to put myself in the user's shoes. Most importantly, I learned that there are often multiple ways to solve a problem, and being a good problem solver means finding the most efficient approach without compromising quality.",
     },
   ],
 };

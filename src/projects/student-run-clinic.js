@@ -7,7 +7,6 @@ export const studentRunClinicProject = {
   id: 'student-run-clinic',
   slot: 7,
   title: 'Student Run Clinic',
-  dates: '3/26',
   category: 'UI/UX design',
   cover: image('HeroImage.png'),
   coverAlt: 'Clinic redesign',
@@ -15,7 +14,7 @@ export const studentRunClinicProject = {
   metadata: [
     ['Type', 'Collaborative Website Redesign'],
     ['Tools', 'Figma'],
-    ['Duration', '2 months'],
+    ['Duration', '2 months', '3/26'],
   ],
   hero: {
     src: image('HeroImage.png'),

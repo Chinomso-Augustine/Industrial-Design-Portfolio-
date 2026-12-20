@@ -7,7 +7,6 @@ export const socialStepStoolProject = {
   id: "social-step-stool",
   slot: 3,
   title: "Social Step Stool",
-  dates: "9/26",
   category: "Industrial design",
   description: "A wooden step stool that doubles as a seat and fits into a class installation of 24 stools. Follow the process from Rhino models to woodworking and assembly.",
   cover: image("perspective.png"),
@@ -15,7 +14,7 @@ export const socialStepStoolProject = {
   metadata: [
     ["Type", "Individual Class Project"],
     ["Tools", "Rhino, miter saw, drill"],
-    ["Duration", "3 weeks"],
+    ["Duration", "3 weeks", "9/26"],
   ],
   hero: {
     src: image("perspective.png"),

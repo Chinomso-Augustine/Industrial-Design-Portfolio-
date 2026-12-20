@@ -108,10 +108,7 @@ function ProjectCard({ project, index }) {
       </div>
       <div className="project-caption">
         <h2>{project.title}</h2>
-        <span>
-          {project.upcoming ? 'Coming soon' : project.category}
-          {project.dates && <small className="project-dates">{project.dates}</small>}
-        </span>
+        <span>{project.upcoming ? 'Coming soon' : project.category}</span>
       </div>
     </>
   )
@@ -300,7 +297,17 @@ function Project({ project, onOpen }) {
           {project.summary && <p className="project-summary">{project.summary}</p>}
           {project.link && <a className="text-link case-study-link" href={project.link.url} target="_blank" rel="noopener noreferrer">{project.link.label}</a>}
         </div>
-        {metadata.length > 0 && <dl className="project-metadata">{metadata.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}
+        {metadata.length > 0 && (
+          <dl className="project-metadata">
+            {metadata.map(([label, value, dates]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                {value && <dd>{value}</dd>}
+                {dates && <dd className="project-dates">{dates}</dd>}
+              </div>
+            ))}
+          </dl>
+        )}
       </header>
       {editorial ? (
         <>

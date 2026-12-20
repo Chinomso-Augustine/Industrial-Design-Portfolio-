@@ -2,7 +2,6 @@ export const lightShadeProject = {
   id: 'light-shade',
   slot: 4,
   title: 'Split Shade',
-  dates: '11/26',
   category: 'Industrial design',
   description: 'Split Shade directs light toward one side of a shared bedroom so one person can study while the other sleeps. See the Rhino model, prototype and lighting tests.',
   cover: `${import.meta.env.BASE_URL}images/projects/light-shade/Front.png`,
@@ -10,7 +9,7 @@ export const lightShadeProject = {
   metadata: [
     ['Type', 'Individual Class Project'],
     ['Tools', 'Rhino 8, 3D printer, & Laser cutter'],
-    ['Duration', '3 weeks'],
+    ['Duration', '3 weeks', '11/26'],
   ],
   sections: [
     {
@@ -163,7 +162,7 @@ export const lightShadeProject = {
     {
       id: 'reflection',
       title: 'Reflection',
-      body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.',
+      body: 'This project was originally intended to be a group project, where each member would develop individual prototypes of a shared product concept. During the early design phase, I identified an opportunity to address a problem I personally experienced while making effective use of the prototyping resources available. I took the initiative to propose an alternative design direction to my professor and, with their approval, independently developed Split Shade from concept to functional prototype. Taking ownership of the entire design process strengthened my confidence in evaluating design opportunities, making intentional decisions, and turning ideas into tangible solutions. Most importantly, this experience reinforced my passion for creating products that solve meaningful problems and fit naturally into everyday life.',
     },
   ],
 }

@@ -7,7 +7,6 @@ export const accessibleWaterProject = {
   id: 'accessible-water',
   slot: 6,
   title: 'Accessible Water Fountain',
-  dates: '9/24 – 4/25',
   category: 'Product design',
   summary: 'Retrofitting public fountains for inclusive, everyday hydration.',
   cover: image('fountain-concept.png'),
@@ -15,7 +14,7 @@ export const accessibleWaterProject = {
   metadata: [
     ['Type', 'Group Project'],
     ['Tools', 'Rhino, Saw'],
-    ['Duration', '1 yr'],
+    ['Duration', '1 yr', '9/24 – 4/25'],
   ],
   hero: {
     src: image('fountain-concept.png'),

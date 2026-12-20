@@ -8,7 +8,6 @@ export const neuronEdgeAiProject = {
   id: 'neuron-edge-ai',
   slot: 8,
   title: 'Neuron Edge AI',
-  dates: '7/26 – 9/26',
   category: 'Front-end development',
   description: 'A responsive React website for robotics startup Neuron Edge AI. Explore the navigation, homepage and design decisions shaped by feedback from the CEO.',
   summary: 'Website build for an AI robotics startup\nI turned an unfinished WordPress concept into a responsive react website with direct CEO feedback.',
@@ -25,7 +24,7 @@ export const neuronEdgeAiProject = {
   metadata: [
     ['Role', 'Front-End Developer and Website Manager'],
     ['Company', 'Neuron Edge AI'],
-    ['Duration', 'Summer 2027'],
+    ['Dates', null, '7/26 – 9/26'],
     ['Collaboration', 'Remote collaboration with CEO and startup team'],
   ],
   overview: {

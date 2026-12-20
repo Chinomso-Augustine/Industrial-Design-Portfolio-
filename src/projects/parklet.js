@@ -8,7 +8,6 @@ export const parkletProject = {
   id: 'parklet-design',
   slot: 5,
   title: 'Parklet Design',
-  dates: '5/25 – 6/25',
   category: 'Industrial design',
   description: 'A modular streetside parklet concept designed for studying and gathering.',
   cover: image('parklet-context.jpg'),
@@ -17,7 +16,7 @@ export const parkletProject = {
   metadata: [
     ['Type', 'Group Project'],
     ['Tools', 'Rhino 8 and laser cutting'],
-    ['Duration', '5 weeks'],
+    ['Duration', '5 weeks', '5/25 – 6/25'],
   ],
   hero: {
     src: image('parklet-context.jpg'),
