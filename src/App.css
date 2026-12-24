@@ -107,8 +107,6 @@
 .case-study-link { display: inline-block; margin-top: 18px; font-size: 14px; }
 .project-metadata { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 25px; padding-top: 28px; font-size: 13px; line-height: 1.6; }
 .project-metadata dt { color: var(--muted); margin-bottom: 5px; }
-.project-dates { color: var(--muted); font-size: 10px; line-height: 1.5; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.project-metadata dd + .project-dates { margin-top: 3px; }
 .project-gallery { display: grid; gap: 45px; }
 .project-gallery .photo-button img { max-height: 1050px; object-fit: contain; }
 .project-pagination { display: flex; justify-content: flex-end; margin-top: 75px; font-size: 14px; }
@@ -537,6 +535,11 @@
   .contact-block { margin-top: 26px; }
   .project-grid { gap: 35px 22px; }
   .case-study-section--split:where([aria-labelledby="social-step-stool-fabrication"]) { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+}
+
+@media (700px < width <= 780px) {
+  .site-nav { gap: 12px; }
+  .site-nav a { font-size: 14px; }
 }
 
 @media (max-width: 700px) {

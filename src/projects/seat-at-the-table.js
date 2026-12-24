@@ -11,7 +11,7 @@ export const seatAtTheTableProject = {
   metadata: [
     ["Type", "Individual Class Project"],
     ["Tools", "Rhino, Nail gun, Sander, Miter Saw"],
-    ["Duration", "3 weeks", "11/26 – 12/26"],
+    ["Duration", "3 Weeks", "11/26"],
   ],
   sections: [
     {
@@ -91,6 +91,12 @@ export const seatAtTheTableProject = {
           alt: "Pattern studies",
           width: 2360,
           height: 1640,
+        },
+        {
+          src: `${imageDirectory}drawing.png`,
+          alt: "Color studies",
+          width: 3800,
+          height: 2400,
         },
       ],
     },

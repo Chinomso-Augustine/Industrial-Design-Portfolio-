@@ -16,7 +16,7 @@ export const parkletProject = {
   metadata: [
     ['Type', 'Group Project'],
     ['Tools', 'Rhino 8 and laser cutting'],
-    ['Duration', '5 weeks', '5/25 – 6/25'],
+    ['Duration', '5 Weeks', '5/25'],
   ],
   hero: {
     src: image('parklet-context.jpg'),

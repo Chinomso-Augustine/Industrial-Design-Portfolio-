@@ -14,7 +14,7 @@ export const studentRunClinicProject = {
   metadata: [
     ['Type', 'Collaborative Website Redesign'],
     ['Tools', 'Figma'],
-    ['Duration', '2 months', '3/26'],
+    ['Duration', '2 Months', '3/26'],
   ],
   hero: {
     src: image('HeroImage.png'),

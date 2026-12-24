@@ -16,6 +16,7 @@ export const profile = {
   greeting: 'Hi, I’m Chinomso!',
   discipline: 'Industrial design & physical experiences',
   email: 'chinomso.aa@gmail.com',
+  resume: asset('My%20Resume.pdf'),
   about: [
     'I’m a designer working across physical products and digital experiences. I’m interested in the way objects feel, function, and fit into everyday life.',
     'Outside of design, you’ll usually find me behind a camera—photographing sports, products, restaurants and people with my sony cameras',

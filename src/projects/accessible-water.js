@@ -14,7 +14,7 @@ export const accessibleWaterProject = {
   metadata: [
     ['Type', 'Group Project'],
     ['Tools', 'Rhino, Saw'],
-    ['Duration', '1 yr', '9/24 – 4/25'],
+    ['Duration', '1 Year', '9/24'],
   ],
   hero: {
     src: image('fountain-concept.png'),

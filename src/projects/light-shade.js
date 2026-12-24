@@ -9,7 +9,7 @@ export const lightShadeProject = {
   metadata: [
     ['Type', 'Individual Class Project'],
     ['Tools', 'Rhino 8, 3D printer, & Laser cutter'],
-    ['Duration', '3 weeks', '11/26'],
+    ['Duration', '3 Weeks', '11/26'],
   ],
   sections: [
     {

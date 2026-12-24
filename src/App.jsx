@@ -31,6 +31,7 @@ function Navigation({ active }) {
       <nav id="site-navigation" className="site-nav" aria-label="Main navigation">
         <a href={home.path} aria-current={active === 'work' ? 'page' : undefined} onClick={() => setMenuOpen(false)}>Work</a>
         <a href={about.path} aria-current={active === 'about' ? 'page' : undefined} onClick={() => setMenuOpen(false)}>About</a>
+        <a href={profile.resume} target="_blank" rel="noopener noreferrer" aria-label="Resume (PDF, opens in a new tab)" onClick={() => setMenuOpen(false)}>Resume</a>
       </nav>
       <a className="site-name" href={home.path} aria-label={`${profile.name}, home`} onClick={() => setMenuOpen(false)}>{profile.name}</a>
       <button
@@ -299,11 +300,10 @@ function Project({ project, onOpen }) {
         </div>
         {metadata.length > 0 && (
           <dl className="project-metadata">
-            {metadata.map(([label, value, dates]) => (
+            {metadata.map(([label, value, startDate]) => (
               <div key={label}>
                 <dt>{label}</dt>
-                {value && <dd>{value}</dd>}
-                {dates && <dd className="project-dates">{dates}</dd>}
+                <dd>{startDate ? `${value} (${startDate})` : value}</dd>
               </div>
             ))}
           </dl>

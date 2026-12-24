@@ -11,7 +11,7 @@ export const aduHousingProject = {
   metadata: [
     ['Type', 'Individual Class Project'],
     ['Tools', 'Rhino 3D model'],
-    ['Duration', '4 weeks', '9/26 – 11/26'],
+    ['Duration', '4 Weeks', '9/26'],
   ],
   sections: [
     {

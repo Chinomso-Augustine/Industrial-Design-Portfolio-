@@ -14,7 +14,7 @@ export const socialStepStoolProject = {
   metadata: [
     ["Type", "Individual Class Project"],
     ["Tools", "Rhino, miter saw, drill"],
-    ["Duration", "3 weeks", "9/26"],
+    ["Duration", "3 Weeks", "9/26"],
   ],
   hero: {
     src: image("perspective.png"),

@@ -24,7 +24,7 @@ export const neuronEdgeAiProject = {
   metadata: [
     ['Role', 'Front-End Developer and Website Manager'],
     ['Company', 'Neuron Edge AI'],
-    ['Dates', null, '7/26 – 9/26'],
+    ['Start Date', '7/26'],
     ['Collaboration', 'Remote collaboration with CEO and startup team'],
   ],
   overview: {
