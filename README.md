@@ -115,8 +115,20 @@ npm run build
 npm run preview
 ```
 
-The build generates a complete HTML document for the homepage, About page and every published project. It also writes `dist/sitemap.xml`. The postbuild check verifies the pages, links and metadata before deployment. In the preview, use the printed URL including `/Industrial-Design-Portfolio-/`.
+The build writes the homepage, About page, `dist/project/<slug>/index.html` for every published project, and `dist/sitemap.xml`. It also generates 1200 × 630 JPEGs in `dist/previews/` for Open Graph cards. Gallery images retain their original resolution. In the preview, use the printed URL including `/Industrial-Design-Portfolio-/`.
+
+`npm run build` automatically runs `scripts/check-pages.js`. It parses the HTML with JavaScript disabled, checks case study text against the source, verifies crawl directives and preview metadata, and resolves local links and assets with case-sensitive filenames. In project files, pass literal filenames such as `image('Cut woods.png')` to the function returned by `projectAssets()`. It encodes spaces for you.
 
 The `site` URL in `vite.config.js` controls asset paths, canonical links and sitemap URLs. Update it if the published address changes. React adds the gallery, mobile menu and interactive models to the existing HTML when JavaScript runs.
 
 In the repository's **Settings → Pages**, set the publishing source to **GitHub Actions**. The **Deploy to GitHub Pages** workflow builds and publishes `dist/` on pushes to `main`. You can also run it from the **Actions** tab.
+
+### Checking a published link
+
+Share the full URL with the repository prefix and trailing slash. To inspect the HTTP headers and complete HTML without a browser, run
+
+```sh
+curl -i 'https://chinomso-augustine.github.io/Industrial-Design-Portfolio-/project/adu-housing/'
+```
+
+Look for HTTP 200, the project's `<h1>`, its case study paragraphs, and `og:title` and `og:description` in the response. If a fetching service reports a denial, compare its requested URL and HTTP status with this response. Crawlers check `https://chinomso-augustine.github.io/robots.txt` at the [host root](https://developers.google.com/crawling/docs/robots-txt/robots-txt-spec). This repository publishes only the portfolio subdirectory.

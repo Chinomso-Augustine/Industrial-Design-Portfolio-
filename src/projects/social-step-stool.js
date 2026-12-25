@@ -1,7 +1,6 @@
-function image(filename) {
-  const projectPath = "images/projects/social-step-stool/";
-  return import.meta.env.BASE_URL + projectPath + filename;
-}
+import { projectAssets } from "../lib/project-assets";
+
+const image = projectAssets("social-step-stool");
 
 export const socialStepStoolProject = {
   id: "social-step-stool",

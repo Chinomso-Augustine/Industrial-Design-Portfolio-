@@ -3,12 +3,10 @@ import App from './App'
 import { profile } from './content'
 import { about, home, pages, publishedProjects } from './pages'
 
-function pageMetadata(page, site) {
+function pageMetadata(page, site, preview) {
   const absolute = (path) => new URL(path, site).href
   const { project, title, description } = page
   const url = absolute(page.path)
-  const cover = page === home ? publishedProjects[0] : project
-  const image = absolute(cover?.cover || profile.portrait.src)
   const person = {
     '@type': 'Person',
     '@id': absolute(about.path) + '#person',
@@ -25,7 +23,7 @@ function pageMetadata(page, site) {
     name: project?.title || title,
     url,
     description,
-    image,
+    image: absolute(preview.src),
   }
   if (page === about) {
     data.mainEntity = person
@@ -47,14 +45,18 @@ function pageMetadata(page, site) {
     <>
       <title>{title}</title>
       <meta name="description" content={description} />
+      <meta name="robots" content="index, follow, max-image-preview:large" />
       <meta name="author" content={profile.name} />
       <link rel="canonical" href={url} />
       <meta property="og:type" content={project ? 'article' : page === about ? 'profile' : 'website'} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={url} />
-      <meta property="og:image" content={image} />
-      <meta property="og:image:alt" content={cover?.coverAlt || profile.portrait.alt} />
+      <meta property="og:image" content={absolute(preview.fileName)} />
+      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:width" content={preview.width} />
+      <meta property="og:image:height" content={preview.height} />
+      <meta property="og:image:alt" content={preview.alt} />
       <meta name="twitter:card" content="summary_large_image" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replaceAll('<', '\\u003c') }} />
     </>,
@@ -64,10 +66,19 @@ function pageMetadata(page, site) {
 export function renderPages(site) {
   return pages.map((page) => {
     if (!page.description) throw new Error(`Missing a page description for ${page.path}`)
+    const cover = page === home ? publishedProjects[0] : page.project
+    const preview = {
+      fileName: `previews/${cover?.cover ? cover.id : 'portrait'}.jpg`,
+      src: cover?.cover || profile.portrait.src,
+      alt: cover?.coverAlt || profile.portrait.alt,
+      width: 1200,
+      height: 630,
+    }
     return {
       file: page.path.slice(home.path.length) + 'index.html',
       url: new URL(page.path, site).href,
-      head: pageMetadata(page, site),
+      preview,
+      head: pageMetadata(page, site, preview),
       body: renderToString(<App page={page} />),
     }
   })

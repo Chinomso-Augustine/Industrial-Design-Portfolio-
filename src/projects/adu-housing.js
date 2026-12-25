@@ -1,4 +1,6 @@
-const imageDirectory = `${import.meta.env.BASE_URL}images/projects/adu-housing/`
+import { projectAssets } from '../lib/project-assets'
+
+const image = projectAssets('adu-housing')
 
 export const aduHousingProject = {
   id: 'adu-housing',
@@ -6,7 +8,7 @@ export const aduHousingProject = {
   title: 'ADU House',
   category: 'Interior design',
   description: 'A two-bedroom accessory dwelling unit designed in Rhino for a garage in Davis. Study models explore how roof openings bring daylight into the home.',
-  cover: `${imageDirectory}house.png`,
+  cover: image('house.png'),
   coverAlt: 'ADU exterior',
   metadata: [
     ['Type', 'Individual Class Project'],
@@ -40,19 +42,19 @@ export const aduHousingProject = {
           body: 'Observing my environment and its patterns, textures, and forms inspired the shape I explored. I studied the light and shadow created by my surrounding.',
           images: [
             {
-              src: `${imageDirectory}shawo1.jpeg`,
+              src: image('shawo1.jpeg'),
               alt: 'Diamond pattern',
               width: 1621,
               height: 2226,
             },
             {
-              src: `${imageDirectory}shadwo2.jpeg`,
+              src: image('shadwo2.jpeg'),
               alt: 'Light streak',
               width: 1014,
               height: 1405,
             },
             {
-              src: `${imageDirectory}shawdo3.jpeg`,
+              src: image('shawdo3.jpeg'),
               alt: 'Diagonal shadow',
               width: 1080,
               height: 1616,
@@ -74,7 +76,7 @@ export const aduHousingProject = {
             ['Insp7.jpeg', 'Triangular light'],
             ['insp8.jpeg', 'Pinwheel projection'],
             ['insp9.jpeg', 'Illuminated pinwheel'],
-          ].map(([filename, alt]) => ({ src: `${imageDirectory}${filename}`, alt, width: 3024, height: 4032 })),
+          ].map(([filename, alt]) => ({ src: image(filename), alt, width: 3024, height: 4032 })),
         },
         {
           id: '3d-model-translation',
@@ -84,7 +86,7 @@ export const aduHousingProject = {
             ['box1.png', 'Box perspective'],
             ['box2.png', 'Stepped opening'],
             ['box3.png', 'Floor patterns'],
-          ].map(([filename, alt]) => ({ src: `${imageDirectory}${filename}`, alt, width: 2546, height: 1562 })),
+          ].map(([filename, alt]) => ({ src: image(filename), alt, width: 2546, height: 1562 })),
         },
       ],
     },
@@ -99,7 +101,7 @@ export const aduHousingProject = {
         ['floor2.png', 'Second floor', 1523, 1212],
         ['origianlPlan.png', 'Original plan', 1523, 1212],
         ['MainFloorPlan.png', 'Proposed plan', 2546, 1506],
-      ].map(([filename, alt, width, height]) => ({ src: `${imageDirectory}${filename}`, alt, width, height })),
+      ].map(([filename, alt, width, height]) => ({ src: image(filename), alt, width, height })),
     },
    
     {
@@ -108,7 +110,7 @@ export const aduHousingProject = {
       layout: 'centered',
       model: {
         title: 'House Rhino Model',
-        src: `${imageDirectory}ADU Model.3dm?v=d11538023fec`,
+        src: `${image('ADU Model.3dm')}?v=d11538023fec`,
         downloadable: false,
         displayMode: 'rendered',
         textureMapping: 'world-box',
@@ -122,7 +124,7 @@ export const aduHousingProject = {
       layout: 'left',
       body: 'I used Rhino to bring my vision to life, fitting two bedrooms, a kitchen, a bathroom, a living room, and storage inside the garage.',
       images: [
-        { src: `${imageDirectory}topview.png`, alt: 'Furnished plan', width: 2546, height: 1562 },
+        { src: image('topview.png'), alt: 'Furnished plan', width: 2546, height: 1562 },
       ],
       subsections: [
         {
@@ -131,7 +133,7 @@ export const aduHousingProject = {
             ['Pro1.png', 'Exploded perspective', 1890, 1506],
             ['pro2.png', 'Exploded layout', 1890, 1506],
             ['pro3.png', 'Component lineup', 2915, 1270],
-          ].map(([filename, alt, width, height]) => ({ src: `${imageDirectory}${filename}`, alt, width, height })),
+          ].map(([filename, alt, width, height]) => ({ src: image(filename), alt, width, height })),
         },
         {
           id: 'interior-space',
@@ -144,7 +146,7 @@ export const aduHousingProject = {
             ['toilet.png', 'Bathroom cutaway', 2546, 1562],
             ['rm1.png', 'First bedroom', 2546, 1562],
             ['Rm2.png', 'Second bedroom', 2546, 1562],
-          ].map(([filename, alt, width, height]) => ({ src: `${imageDirectory}${filename}`, alt, width, height })),
+          ].map(([filename, alt, width, height]) => ({ src: image(filename), alt, width, height })),
         },
         
         {
@@ -156,7 +158,7 @@ export const aduHousingProject = {
             ['topview2.png', 'Roof view', 2546, 1562],
             ['front.png', 'Front cutaway', 2546, 1506],
             ['back.png', 'Rear cutaway', 2546, 1506],
-          ].map(([filename, alt, width, height]) => ({ src: `${imageDirectory}${filename}`, alt, width, height })),
+          ].map(([filename, alt, width, height]) => ({ src: image(filename), alt, width, height })),
         },
       ],
     },
@@ -169,7 +171,7 @@ export const aduHousingProject = {
         ['finished2.png', 'Rear perspective', 2546, 1506],
         ['axion1.png', 'Exploded exterior', 2546, 1506],
         ['axon2.png', 'Exploded assembly', 2546, 1506],
-      ].map(([filename, alt, width, height]) => ({ src: `${imageDirectory}${filename}`, alt, width, height })),
+      ].map(([filename, alt, width, height]) => ({ src: image(filename), alt, width, height })),
     },
     {
       id: 'reflection',

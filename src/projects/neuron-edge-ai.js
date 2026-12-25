@@ -1,7 +1,6 @@
-function image(filename) {
-  return `${import.meta.env.BASE_URL}images/projects/neuron-edge-ai/${filename}`
-}
+import { projectAssets } from '../lib/project-assets'
 
+const image = projectAssets('neuron-edge-ai')
 const homepage = image('NEA Homepag.png')
 
 export const neuronEdgeAiProject = {

@@ -1,7 +1,6 @@
-function image(filename) {
-  const projectPath = 'images/projects/accessible-water/';
-  return import.meta.env.BASE_URL + projectPath + filename;
-}
+import { projectAssets } from '../lib/project-assets'
+
+const image = projectAssets('accessible-water')
 
 export const accessibleWaterProject = {
   id: 'accessible-water',

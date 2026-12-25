@@ -1,8 +1,6 @@
-function image(filename) {
-  const projectPath = 'images/projects/parklet/';
-  return import.meta.env.BASE_URL + projectPath + filename;
-}
+import { projectAssets } from '../lib/project-assets'
 
+const image = projectAssets('parklet')
 
 export const parkletProject = {
   id: 'parklet-design',
