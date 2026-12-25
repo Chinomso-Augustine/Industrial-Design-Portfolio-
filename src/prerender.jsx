@@ -2,6 +2,7 @@ import { renderToStaticMarkup, renderToString } from 'react-dom/server'
 import App from './App'
 import { profile } from './content'
 import { about, home, pages, publishedProjects } from './pages'
+import { sectionPhotos } from './lib/project-assets'
 
 function pageMetadata(page, site, preview) {
   const absolute = (path) => new URL(path, site).href
@@ -78,6 +79,7 @@ export function renderPages(site) {
       file: page.path.slice(home.path.length) + 'index.html',
       url: new URL(page.path, site).href,
       preview,
+      thumbnails: sectionPhotos(page.project?.sections).filter((photo) => photo.thumbnail),
       head: pageMetadata(page, site, preview),
       body: renderToString(<App page={page} />),
     }

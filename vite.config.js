@@ -20,8 +20,12 @@ function prerenderPortfolio() {
       const { module } = await runnerImport('./src/prerender.jsx', { base: site.pathname })
       const pages = module.renderPages(site)
       const previews = new Map()
-      for (const { file, head, body, preview } of pages) {
+      for (const { file, head, body, preview, thumbnails } of pages) {
         previews.set(preview.fileName, preview)
+        for (const { src, thumbnail } of thumbnails) {
+          const fileName = decodeURIComponent(thumbnail.slice(site.pathname.length))
+          previews.set(fileName, { fileName, src, width: 800, format: 'webp' })
+        }
         const html = template
           .replace('<!--page-head-->', () => head)
           .replace(root, () => `<div id="root">${body}</div>`)
@@ -29,18 +33,20 @@ function prerenderPortfolio() {
         else this.emitFile({ type: 'asset', fileName: file, source: html })
       }
 
-      // Share the first project's preview with the homepage. Keep gallery originals intact.
-      for (const { fileName, src, width, height } of previews.values()) {
+      // Generate each preview once, keeping gallery originals for the lightbox.
+      for (const { fileName, src, width, height, format } of previews.values()) {
         const url = new URL(src, site)
-        if (!url.href.startsWith(site.href)) throw new Error(`Expected a local cover image: ${src}`)
+        if (!url.href.startsWith(site.href)) throw new Error(`Expected a local image: ${src}`)
         const path = decodeURIComponent(url.pathname.slice(site.pathname.length))
-        const source = await sharp(`public/${path}`)
-          .autoOrient()
-          .resize(width, height, { fit: 'contain', background: '#fff' })
-          .flatten({ background: '#fff' })
-          .jpeg({ quality: 85 })
-          .toBuffer()
-        this.emitFile({ type: 'asset', fileName, source })
+        const image = sharp(`public/${path}`).autoOrient()
+        if (format === 'webp') {
+          image.resize({ width, withoutEnlargement: true }).webp({ quality: 83 })
+        } else {
+          image.resize(width, height, { fit: 'contain', background: '#fff' })
+            .flatten({ background: '#fff' })
+            .jpeg({ quality: 85 })
+        }
+        this.emitFile({ type: 'asset', fileName, source: await image.toBuffer() })
       }
 
       const urls = pages.map(({ url }) => `  <url><loc>${url}</loc></url>`).join('\n')

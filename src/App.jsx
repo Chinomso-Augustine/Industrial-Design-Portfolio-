@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { aboutPhotography, aboutPhotos, profile, projects } from './content'
 import { about, home, projectPath, publishedProjects } from './pages'
+import { sectionPhotos } from './lib/project-assets'
 import RhinoModel from './components/RhinoModel'
 
 function Navigation({ active }) {
@@ -76,7 +77,7 @@ function Photo({ photo, onOpen, className = '', eager = false }) {
   return (
     <figure className={`photo ${className}`}>
       <a className="photo-button" href={photo.src} aria-label={`Enlarge: ${photo.alt}`} onClick={openPreview}>
-        <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        <img src={photo.thumbnail || photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
         <span className="photo-enlarge" aria-hidden="true">↗</span>
       </a>
       {photo.caption && <figcaption className="photo-caption">{photo.caption}</figcaption>}
@@ -279,11 +280,7 @@ function CaseStudySection({ section, projectId, onOpenPhoto }) {
 function Project({ project, onOpen }) {
   const editorial = Boolean(project.sections?.length)
   const hero = project.hero || (project.cover ? { src: project.cover, alt: project.coverAlt || project.title } : null)
-  const sectionPhotos = project.sections?.flatMap((section) => [
-    ...(section.images || []),
-    ...(section.subsections?.flatMap((subsection) => subsection.images || []) || []),
-  ])
-  const gallery = editorial ? [hero, ...sectionPhotos].filter(Boolean) : project.images?.length ? project.images : hero ? [hero] : []
+  const gallery = editorial ? [hero, ...sectionPhotos(project.sections)].filter(Boolean) : project.images?.length ? project.images : hero ? [hero] : []
   const openPhoto = (photo) => onOpen(gallery, gallery.indexOf(photo))
   const nextProject = publishedProjects.length > 1 ? publishedProjects[(publishedProjects.indexOf(project) + 1) % publishedProjects.length] : null
   const metadata = project.metadata || [['Discipline', project.category], ['Year', project.year], ['Type', project.role], ['Tools', project.tools]].filter(([, value]) => value)

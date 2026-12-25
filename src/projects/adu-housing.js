@@ -34,7 +34,7 @@ export const aduHousingProject = {
     {
       id: 'inspiration',
       title: 'Inspiration',
-      layout: 'left',
+      layout: 'centered',
       subsections: [
         {
           id: 'observing-light-and-shadow',
@@ -83,10 +83,10 @@ export const aduHousingProject = {
           title: '3D Model Translation',
           body: 'Using Rhino, I combined my best patterns into one interior space.',
           images: [
-            ['box1.png', 'Box perspective'],
-            ['box2.png', 'Stepped opening'],
-            ['box3.png', 'Floor patterns'],
-          ].map(([filename, alt]) => ({ src: image(filename), alt, width: 2546, height: 1562 })),
+            ['box1.png', 'Box perspective', 'Perspective'],
+            ['box2.png', 'Stepped opening', 'Front View'],
+            ['box3.png', 'Floor patterns', 'Side View'],
+          ].map(([filename, alt, caption]) => ({ src: image(filename), alt, caption, width: 2546, height: 1562 })),
         },
       ],
     },
@@ -98,10 +98,10 @@ export const aduHousingProject = {
       images: [
         ['screen1.png', 'House front', 1982, 1054],
         ['screen2.png', 'Angled exterior', 1720, 1076],
-        ['floor2.png', 'Second floor', 1523, 1212],
-        ['origianlPlan.png', 'Original plan', 1523, 1212],
-        ['MainFloorPlan.png', 'Proposed plan', 2546, 1506],
-      ].map(([filename, alt, width, height]) => ({ src: image(filename), alt, width, height })),
+        ['floor2.png', 'Second floor', 1523, 1212, 'Top Floor'],
+        ['origianlPlan.png', 'Original plan', 1523, 1212, 'Bottom Floor'],
+        ['MainFloorPlan.png', 'Proposed plan', 2546, 1506, 'Proposed Floor Plan'],
+      ].map(([filename, alt, width, height, caption]) => ({ src: image(filename), alt, width, height, caption })),
     },
    
     {

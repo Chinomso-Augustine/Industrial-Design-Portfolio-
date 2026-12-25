@@ -174,6 +174,11 @@
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   grid-template-areas: "media copy";
 }
+.case-study-section[aria-labelledby="adu-housing-inspiration"] .case-section-copy { margin-bottom: clamp(16px, 2vw, 24px); }
+#adu-housing-inspiration-observing-light-and-shadow {
+  align-items: start;
+  h3 { margin: 0 0 12px; }
+}
 .case-subsection:has(> .case-subsection-media):where(#adu-housing-inspiration-3d-model-translation) {
   grid-template-columns: minmax(250px, 22fr) minmax(0, 78fr);
 }
@@ -445,9 +450,9 @@
 .case-study-section--grid-three .case-section-media { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .case-study-section--grid-three .editorial-photo { grid-column: span 2; }
 .case-study-section--grid-three .editorial-photo:nth-child(n+4) { grid-column: span 3; }
-.case-study-section[aria-labelledby="adu-housing-selected-house"] .case-section-media { --plan-shift: 8px; }
-.case-study-section[aria-labelledby="adu-housing-selected-house"] .editorial-photo:nth-child(4) { grid-column: 2 / span 2; translate: var(--plan-shift); }
-.case-study-section[aria-labelledby="adu-housing-selected-house"] .editorial-photo:nth-child(5) { grid-column: 4 / span 2; translate: calc(-1 * var(--plan-shift)); }
+.case-study-section[aria-labelledby="adu-housing-selected-house"] .editorial-photo:nth-child(-n+2) { grid-column: span 3; }
+.case-study-section[aria-labelledby="adu-housing-selected-house"] .editorial-photo:nth-child(n+3) { grid-column: span 2; }
+.case-study-section[aria-labelledby="adu-housing-selected-house"] .photo-caption { text-wrap: balance; }
 .case-study-section[aria-labelledby="adu-housing-selected-house"] .photo-button { aspect-ratio: 4 / 3; overflow: hidden; }
 .case-study-section[aria-labelledby="adu-housing-selected-house"] .photo-button img { height: 100%; object-fit: cover; }
 .case-study-section[aria-labelledby="adu-housing-selected-house"] img[src$="/origianlPlan.png"] { object-position: center bottom; }
@@ -477,6 +482,82 @@
   gap: var(--team-photo-gap);
 }
 .case-study-section--team .editorial-photo { width: calc((100% - 3 * var(--team-photo-gap)) / 4); }
+
+[data-project-id="accessible-water"] {
+  --photo-gap: clamp(8px, 1.1vw, 16px);
+  --section-space: clamp(40px, 5vw, 72px);
+
+  .case-study-section { padding-block: var(--section-space); }
+  .case-study-section .case-section-media { gap: var(--photo-gap); }
+  .case-study-hero {
+    max-width: 960px;
+    margin-inline: auto;
+    @media (max-width: 700px) { margin-inline: -3vw; }
+  }
+  .case-study-hero .photo-button { aspect-ratio: auto; }
+  /* Hide the thin export lines in the poster's white margin. */
+  .case-study-hero img { clip-path: inset(1%); }
+  .case-study-overview { padding-block: clamp(20px, 2vw, 32px) var(--section-space); gap: 12px; }
+  .case-overview-body { max-width: 960px; text-wrap: balance; }
+  [data-section-id="accessible-water-understanding-the-problem"] {
+    .case-section-copy { max-width: 960px; margin-bottom: 0; }
+    .case-section-body { white-space: pre-line; text-wrap: pretty; }
+  }
+
+  @media (width > 700px) {
+    .case-study-section--split, .case-study-section--split-reverse, .case-study-section--team {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      column-gap: 6%;
+      align-items: center;
+      .case-section-copy { margin: 0; max-width: 440px; }
+    }
+  }
+
+  .case-study-section--split-reverse .case-section-media { width: min(100%, 400px); justify-self: center; }
+  [data-section-id="accessible-water-workshop"] .case-section-media { max-width: 300px; }
+  [data-section-id="accessible-water-value-proposition"] .case-section-media {
+    width: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  [data-section-id="accessible-water-prototypes"] {
+    .case-subsections { gap: clamp(24px, 2.6vw, 40px); }
+    .case-subsection h3 { margin: 0; font-size: 20px; }
+    .case-subsection .case-section-body { margin-top: 4px; }
+    .case-subsection-media { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--photo-gap); }
+    @media (width > 900px) {
+      /* The first pair is narrower, so all three stages line up without cropping. */
+      .case-subsections { grid-template-columns: 3fr 4fr 4fr; }
+      .case-subsection { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "media"; gap: 16px; }
+      .case-subsection:first-child .case-subsection-media { gap: calc(var(--photo-gap) * .75); }
+    }
+    @media (max-width: 900px) {
+      .case-subsection-media { width: min(100%, 424px); justify-self: center; }
+      .case-subsection:first-child .case-subsection-media { max-width: 320px; }
+    }
+  }
+
+  [data-section-id="accessible-water-validation"] .case-section-media {
+    /* Size the columns in proportion to each photo's width at the same height. */
+    grid-template-columns: 75fr 75fr 70.36fr 133.33fr;
+    @media (max-width: 700px) {
+      /* Split the outdoor pair evenly and give the wider group shot more room. */
+      --pair-width: calc(100% - var(--photo-gap));
+      grid-template-columns: calc(var(--pair-width) * .3455) 1fr calc(var(--pair-width) / 2);
+      .editorial-photo:first-child, .editorial-photo:last-child { grid-column: span 2; }
+    }
+  }
+
+  .case-study-section--team {
+    .case-section-media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; }
+    .editorial-photo { width: 100%; }
+    @media (max-width: 440px) {
+      .photo-caption { width: min-content; margin-inline: auto; }
+    }
+  }
+}
+
 .case-study--editorial .project-pagination { border-top: 1px solid var(--line); padding-top: 28px; margin-top: 8px; }
 .rhino-model { min-width: 0; }
 .rhino-model-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 18px; font-size: 13px; line-height: 1.6; }
@@ -611,7 +692,7 @@
     grid-template-areas: "copy" "media";
   }
   .case-section-media, .case-study-section--grid .case-section-media, .case-study-section--grid-three:where(:not([aria-labelledby="adu-housing-selected-house"])) .case-section-media { grid-template-columns: 1fr; gap: 28px; }
-  .case-study-section[aria-labelledby="adu-housing-selected-house"] .case-section-media { --plan-shift: 2px; gap: 12px 8px; }
+  .case-study-section[aria-labelledby="adu-housing-selected-house"] .case-section-media { gap: 12px 8px; }
   .case-study-section[aria-labelledby="seat-at-the-table-final-piece"] .case-section-media {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px 12px;

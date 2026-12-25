@@ -1,13 +1,20 @@
 import { projectAssets } from '../lib/project-assets'
 
 const image = projectAssets('accessible-water')
+const description = 'Our retrofit mouthpiece gives campuses an affordable way to upgrade existing public fountains so more people can drink directly from them or refill their reusable bottles.'
+
+function photo(filename, alt, width = 1650, height = 2200) {
+  const src = image(filename)
+  const thumbnail = import.meta.env.PROD && src.endsWith('.jpg') ? src.replace(/\.jpg$/, '.webp') : undefined
+  return { src, thumbnail, alt, width, height }
+}
 
 export const accessibleWaterProject = {
   id: 'accessible-water',
   slot: 6,
   title: 'Accessible Water Fountain',
   category: 'Product design',
-  summary: 'Retrofitting public fountains for inclusive, everyday hydration.',
+  description,
   cover: image('fountain-concept.png'),
   coverAlt: 'Fountain render',
   metadata: [
@@ -22,60 +29,25 @@ export const accessibleWaterProject = {
     height: 1038,
   },
   overview: {
-    title: 'Inclusive, everyday hydration.',
+    title: 'Overview',
+    layout: 'centered',
     paragraphs: [
-      'A retrofit mouthpiece that makes existing fountains easier to use for direct drinking and reusable bottle filling.',
+      'For a class project, three classmates and I developed a retrofit mouthpiece for public drinking fountains. Our design gives campuses an affordable way to upgrade existing fountains so more people can drink directly from them or refill their reusable bottles.',
+      'The following year, three of us submitted the project to the annual research conference at UC Davis. We then refined the design and presented our updated prototype.',
     ],
   },
   sections: [
     {
-      id: 'overview',
-      title: 'Overview',
-      body: 'A retrofit concept for making existing campus fountains more accessible, useful, and affordable to upgrade.',
-      layout: 'split-reverse',
-      images: [
-        {
-          src: image('prototyping-02.jpg'),
-          alt: 'Workshop assembly',
-          width: 2200,
-          height: 1650,
-        },
-      ],
-    },
-    {
-      id: 'value-proposition',
-      title: 'Value Proposition',
-      body: 'The design improves everyday hydration without requiring full fountain replacement.',
-      bullets: [
-        'Fits existing fountain systems.',
-        'Supports drinking and bottle filling.',
-        'Encourages reusable bottle habits.',
-      ],
-      layout: 'grid',
-      images: [
-        {
-          src: image('prototyping-01.jpg'),
-          alt: 'Plywood prep',
-          width: 2200,
-          height: 1650,
-        },
-        {
-          src: image('prototyping-03.jpg'),
-          alt: 'Cutting plywood',
-          width: 2200,
-          height: 1650,
-        },
-      ],
+      id: 'understanding-the-problem',
+      title: 'Understanding the Problem',
+      layout: 'left',
+      body: `Our research showed that more than 7,000 people in Sacramento were experiencing homelessness. We found few drinking fountains in public spaces, and only half of them worked.
+We believe access to drinking water is a human right and that no one should be deprived of it. Installing new fountains in public ares seemed time consuming, so our team explored a quicker way to address this issue. We designed a retrofit mouthpiece that fits existing fountains and makes it easier to drink directly from them or refill a reusable bottle.`,
     },
     {
       id: 'ideation',
-      title: 'How Might We',
-      body: 'We focused ideation around access, refill behavior, and campus feasibility.',
-      bullets: [
-        'Improve access for more users.',
-        'Add refill behavior cleanly.',
-        'Keep adoption realistic.',
-      ],
+      title: 'Crazy 8',
+      body: 'Crazy 8 is a rapid brainstorming exercise in which designers sketch eight different ideas in eight minutes. We used it to explore ways to make drinking and refilling bottles easier at existing campus fountains.',
       layout: 'split',
       images: [
         {
@@ -87,51 +59,57 @@ export const accessibleWaterProject = {
       ],
     },
     {
+      id: 'workshop',
+      title: 'Inclusive, everyday hydration.',
+      layout: 'split-reverse',
+      images: [photo('prototyping-02.jpg', 'Workshop assembly')],
+    },
+    {
+      id: 'value-proposition',
+      title: 'Value Proposition',
+      body: 'The design improves everyday hydration without requiring full fountain replacement.',
+      bullets: [
+        'Fits existing fountain systems.',
+        'Supports drinking and bottle filling.',
+        'Encourages reusable bottle habits.',
+      ],
+      layout: 'split',
+      images: [
+        photo('prototyping-01.jpg', 'Plywood prep', 2200, 1650),
+        photo('prototyping-03.jpg', 'Cutting plywood', 2200, 1650),
+      ],
+    },
+    {
       id: 'prototypes',
       title: 'Design and Prototyping',
       body: 'Three prototype rounds tested form, fit, water flow, and installation clarity.',
-      bullets: [
-        'Prototype 1: basic geometry.',
-        'Prototype 2: fit and comfort.',
-        'Prototype 3: cleaner final form.',
-      ],
-      layout: 'grid',
-      images: [
+      subsections: [
         {
-          src: image('prototype-01-a.jpg'),
-          alt: 'Cardboard prototype',
-          width: 1237,
-          height: 2200,
+          id: 'geometry',
+          title: 'Prototype 1',
+          body: 'Basic geometry',
+          images: [
+            photo('prototype-01-a.jpg', 'Cardboard prototype', 1237),
+            photo('prototype-01-b.jpg', 'Prototype profile', 1237),
+          ],
         },
         {
-          src: image('prototype-01-b.jpg'),
-          alt: 'Prototype profile',
-          width: 1237,
-          height: 2200,
+          id: 'fit',
+          title: 'Prototype 2',
+          body: 'Fit and comfort',
+          images: [
+            photo('prototype-02-a.jpg', 'Mouthpiece prototype'),
+            photo('prototype-02-b.jpg', 'Reverse view'),
+          ],
         },
         {
-          src: image('prototype-02-a.jpg'),
-          alt: 'Mouthpiece prototype',
-          width: 2200,
-          height: 1650,
-        },
-        {
-          src: image('prototype-02-b.jpg'),
-          alt: 'Reverse view',
-          width: 2200,
-          height: 1650,
-        },
-        {
-          src: image('prototype-03-a.jpg'),
-          alt: 'Fountain prototype',
-          width: 2200,
-          height: 1650,
-        },
-        {
-          src: image('prototype-03-b.jpg'),
-          alt: 'Prototype back',
-          width: 2200,
-          height: 1650,
+          id: 'form',
+          title: 'Prototype 3',
+          body: 'Cleaner final form',
+          images: [
+            photo('prototype-03-a.jpg', 'Fountain prototype'),
+            photo('prototype-03-b.jpg', 'Prototype back'),
+          ],
         },
       ],
     },
@@ -141,30 +119,10 @@ export const accessibleWaterProject = {
       body: 'Presented at a research conference and received strong feedback for campus relevance.',
       layout: 'grid',
       images: [
-        {
-          src: image('presentation-01.jpg'),
-          alt: 'Fountain demonstration',
-          width: 2200,
-          height: 1650,
-        },
-        {
-          src: image('presentation-02.jpg'),
-          alt: 'Conference group',
-          width: 2200,
-          height: 1650,
-        },
-        {
-          src: image('presentation-03.jpg'),
-          alt: 'Outdoor showcase',
-          width: 2200,
-          height: 1650,
-        },
-        {
-          src: image('presentation-04.jpg'),
-          alt: 'Research presentation',
-          width: 1548,
-          height: 2200,
-        },
+        photo('presentation-01.jpg', 'Fountain demonstration'),
+        photo('presentation-03.jpg', 'Outdoor showcase'),
+        photo('presentation-04.jpg', 'Research presentation', 1548),
+        photo('presentation-02.jpg', 'Conference group', 2200, 1650),
       ],
     },
     {
@@ -172,25 +130,10 @@ export const accessibleWaterProject = {
       title: 'Project Team',
       layout: 'team',
       images: [
-        {
-          src: image('team-chinomso.jpg'),
-          alt: 'Chinomso Augustine',
-          width: 2200,
-          height: 1650,
-        },
-        {
-          src: image('team-devin.jpg'),
-          alt: 'Devin Bangayan',
-          width: 2200,
-          height: 1650,
-        },
-        {
-          src: image('team-marilyn.jpg'),
-          alt: 'Marilyn Bangayan',
-          width: 2200,
-          height: 1650,
-        },
-      ],
+        ['team-chinomso.jpg', 'Chinomso Augustine'],
+        ['team-devin.jpg', 'Devin Bangayan'],
+        ['team-marilyn.jpg', 'Marilyn Bangayan'],
+      ].map(([filename, name]) => ({ ...photo(filename, name), caption: name })),
     },
   ],
 };
