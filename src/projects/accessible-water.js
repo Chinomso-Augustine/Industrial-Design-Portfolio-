@@ -142,5 +142,10 @@ export const accessibleWaterProject = {
         ['final.jpeg', 'Final Prototype', 3024, 4032],
       ].map(([filename, caption, width, height]) => ({ ...photo(filename, caption, width, height), caption })),
     },
+    {
+      id: 'reflection',
+      title: 'Reflection',
+      body: `Collaborating with my team taught me the value of bringing different perspectives together to achieve a common goal. Although we initially had different ideas, as we explored the problem more deeply, we identified common themes within our individual solutions and combined them into a unified concept. This collaborative approach has since guided how I navigate other group projects. Additionally, I found fulfillment in creating something that serves others, and this project reinforced my passion for designing meaningful solutions that positively impact people's lives.`,
+    },
   ],
 };

@@ -157,6 +157,7 @@
 .case-section-copy { max-width: 630px; margin-bottom: 42px; }
 .case-section-copy:empty { display: none; }
 .case-study-section[aria-labelledby="light-shade-sketches"] .case-section-copy { width: fit-content; margin-left: auto; }
+.case-study-section[aria-labelledby="accessible-water-reflection"] .case-section-copy,
 .case-study-section[aria-labelledby="adu-housing-reflection"] .case-section-copy,
 .case-study-section[aria-labelledby="light-shade-reflection"] .case-section-copy,
 .case-study-section[aria-labelledby="parklet-design-reflection"] .case-section-copy,
