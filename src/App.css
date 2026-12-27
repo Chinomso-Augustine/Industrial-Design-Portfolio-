@@ -488,6 +488,7 @@
   --section-space: clamp(40px, 5vw, 72px);
 
   .case-study-section { padding-block: var(--section-space); }
+  .case-section-body { white-space: pre-line; text-wrap: pretty; }
   .case-study-section .case-section-media { gap: var(--photo-gap); }
   .case-study-hero {
     max-width: 960px;
@@ -499,13 +500,9 @@
   .case-study-hero img { clip-path: inset(1%); }
   .case-study-overview { padding-block: clamp(20px, 2vw, 32px) var(--section-space); gap: 12px; }
   .case-overview-body { max-width: 960px; text-wrap: balance; }
-  [data-section-id="accessible-water-understanding-the-problem"] {
-    .case-section-copy { max-width: 960px; margin-bottom: 0; }
-    .case-section-body { white-space: pre-line; text-wrap: pretty; }
-  }
 
   @media (width > 700px) {
-    .case-study-section--split, .case-study-section--split-reverse, .case-study-section--team {
+    .case-study-section--split {
       display: grid;
       grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
       column-gap: 6%;
@@ -514,22 +511,42 @@
     }
   }
 
-  .case-study-section--split-reverse .case-section-media { width: min(100%, 400px); justify-self: center; }
-  [data-section-id="accessible-water-workshop"] .case-section-media { max-width: 300px; }
-  [data-section-id="accessible-water-value-proposition"] .case-section-media {
-    width: 100%;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  [data-section-id="accessible-water-understanding-the-problem"] {
+    /* Match the sketch heights without cropping their different proportions. */
+    --ideas: minmax(0, 1.37fr) minmax(0, 1.49fr);
+    grid-template-columns: var(--ideas) minmax(0, 1.31fr);
+    gap: 24px var(--photo-gap);
+    .case-section-copy { grid-column: 1 / -1; max-width: none; }
+    .case-section-copy h2 { max-width: none; }
+    .case-section-media { display: contents; }
+    @media (width > 1000px) {
+      grid-template-columns: var(--ideas) minmax(0, 2.25fr);
+      .case-section-copy { grid-column: 1 / 3; }
+      .editorial-photo:last-child { grid-area: 1 / 3 / 3 / 4; margin-left: var(--photo-gap); }
+    }
+    @media (max-width: 700px) {
+      grid-template-columns: var(--ideas);
+      .editorial-photo:last-child { grid-column: 1 / -1; width: min(100%, 400px); justify-self: center; }
+    }
+  }
+
+  [data-section-id="accessible-water-sketches"] {
+    .case-section-media {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      row-gap: clamp(16px, 2.5vw, 36px);
+    }
+    .photo-button img { aspect-ratio: 1; object-fit: contain; }
+    .editorial-photo:nth-child(n+4) img { aspect-ratio: 3 / 2; }
   }
 
   [data-section-id="accessible-water-prototypes"] {
     .case-subsections { gap: clamp(24px, 2.6vw, 40px); }
     .case-subsection h3 { margin: 0; font-size: 20px; }
-    .case-subsection .case-section-body { margin-top: 4px; }
     .case-subsection-media { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--photo-gap); }
     @media (width > 900px) {
       /* The first pair is narrower, so all three stages line up without cropping. */
       .case-subsections { grid-template-columns: 3fr 4fr 4fr; }
-      .case-subsection { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "media"; gap: 16px; }
+      .case-subsection { grid-template: "copy" 1fr "media" auto / minmax(0, 1fr); align-items: start; gap: 16px; }
       .case-subsection:first-child .case-subsection-media { gap: calc(var(--photo-gap) * .75); }
     }
     @media (max-width: 900px) {
@@ -538,22 +555,75 @@
     }
   }
 
-  [data-section-id="accessible-water-validation"] .case-section-media {
-    /* Size the columns in proportion to each photo's width at the same height. */
-    grid-template-columns: 75fr 75fr 70.36fr 133.33fr;
+  [data-section-id="accessible-water-class-presentation"] {
+    .case-section-copy { max-width: 760px; }
+    .case-section-media {
+      max-width: 960px;
+      margin-inline: auto;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .photo-button { aspect-ratio: 3 / 4; overflow: hidden; }
+    .photo-button img { height: 100%; object-fit: cover; }
+    .editorial-photo:first-child {
+      grid-column: span 2;
+      grid-row: span 2;
+      position: relative;
+      .photo-button { position: absolute; inset: 0; aspect-ratio: auto; }
+    }
     @media (max-width: 700px) {
-      /* Split the outdoor pair evenly and give the wider group shot more room. */
-      --pair-width: calc(100% - var(--photo-gap));
-      grid-template-columns: calc(var(--pair-width) * .3455) 1fr calc(var(--pair-width) / 2);
-      .editorial-photo:first-child, .editorial-photo:last-child { grid-column: span 2; }
+      .case-section-media { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .editorial-photo { grid-column: span 2; }
+      .editorial-photo:first-child { grid-column: span 4; }
+      .editorial-photo:nth-child(n+4) { grid-column: span 3; }
+    }
+  }
+
+  [data-section-id="accessible-water-build"] .case-section-media {
+    grid-template-columns: 16fr 16fr 9fr;
+    @media (max-width: 700px) {
+      /* Match the 3:4 portrait to two stacked 4:3 photos plus their gap. */
+      grid-template-columns: calc((100% - 1.75 * var(--photo-gap)) * 8 / 17) 1fr;
+      .editorial-photo:last-child { grid-area: 1 / 2 / 3 / 3; }
+    }
+  }
+
+  [data-section-id="accessible-water-validation"], .case-study-section--team {
+    --photo-gap: clamp(20px, 2.4vw, 36px);
+    .case-section-media {
+      /* Use the wider page margins for photos while keeping the text centered. */
+      margin-inline: max(5vw - var(--page-gutter), (100% - var(--page-width)) / 2);
+      @media (max-width: 540px) {
+        margin-inline: auto;
+        max-width: 400px;
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  }
+
+  [data-section-id="accessible-water-validation"] {
+    padding-bottom: clamp(36px, 4vw, 64px);
+    .case-section-copy { max-width: 760px; margin-bottom: clamp(32px, 3.5vw, 52px); }
+    @media (width > 900px) {
+      .case-section-media { grid-template-columns: 1fr .528fr 1fr; }
+    }
+    @media (540px < width <= 900px) {
+      /* Stack the two landscape photos beside the presenter. */
+      .case-section-media { grid-template-columns: 1fr 1.1fr; align-items: center; }
+      .editorial-photo:nth-child(2) { grid-area: 1 / 2 / 3 / 3; }
     }
   }
 
   .case-study-section--team {
-    .case-section-media { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 640px; }
+    border-top: 0;
+    padding-top: 0;
+    .case-section-media { display: grid; row-gap: 32px; }
     .editorial-photo { width: 100%; }
-    @media (max-width: 440px) {
-      .photo-caption { width: min-content; margin-inline: auto; }
+    .photo-caption { margin-top: 14px; }
+    @media (width > 900px) {
+      .case-section-media { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    @media (540px < width <= 900px) {
+      .case-section-media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
   }
 }
