@@ -4,7 +4,7 @@ const image = projectAssets('parklet')
 
 export const parkletProject = {
   id: 'parklet-design',
-  slot: 5,
+  slot: 6,
   title: 'Parklet Design',
   category: 'Industrial design',
   description: 'A modular streetside parklet concept designed for studying and gathering.',

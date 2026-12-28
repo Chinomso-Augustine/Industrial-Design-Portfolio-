@@ -1,9 +1,9 @@
 import { seatAtTheTableProject } from './projects/seat-at-the-table'
-import { aduHousingProject } from './projects/adu-housing'
-import { socialStepStoolProject } from './projects/social-step-stool'
-import { lightShadeProject } from './projects/light-shade'
-import { parkletProject } from './projects/parklet'
 import { accessibleWaterProject } from './projects/accessible-water'
+import { aduHousingProject } from './projects/adu-housing'
+import { lightShadeProject } from './projects/light-shade'
+import { socialStepStoolProject } from './projects/social-step-stool'
+import { parkletProject } from './projects/parklet'
 import { studentRunClinicProject } from './projects/student-run-clinic'
 import { neuronEdgeAiProject } from './projects/neuron-edge-ai'
 
@@ -14,7 +14,6 @@ function asset(path) {
 export const profile = {
   name: 'Chinomso Augustine',
   greeting: 'Hi, I’m Chinomso!',
-  discipline: 'Industrial design & physical experiences',
   email: 'chinomso.aa@gmail.com',
   resume: asset('My%20Resume.pdf'),
   about: [
@@ -48,11 +47,11 @@ export const profile = {
 // Unfilled positions remain available for the projects you add later.
 export const projects = [
   seatAtTheTableProject,
-  aduHousingProject,
-  socialStepStoolProject,
-  lightShadeProject,
-  parkletProject,
   accessibleWaterProject,
+  aduHousingProject,
+  lightShadeProject,
+  socialStepStoolProject,
+  parkletProject,
   studentRunClinicProject,
   neuronEdgeAiProject,
 ]

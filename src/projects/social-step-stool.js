@@ -4,7 +4,7 @@ const image = projectAssets("social-step-stool");
 
 export const socialStepStoolProject = {
   id: "social-step-stool",
-  slot: 3,
+  slot: 5,
   title: "Social Step Stool",
   category: "Industrial design",
   description: "A wooden step stool that doubles as a seat and fits into a class installation of 24 stools. Follow the process from Rhino models to woodworking and assembly.",

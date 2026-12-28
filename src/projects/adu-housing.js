@@ -4,7 +4,7 @@ const image = projectAssets('adu-housing')
 
 export const aduHousingProject = {
   id: 'adu-housing',
-  slot: 2,
+  slot: 3,
   title: 'ADU House',
   category: 'Interior design',
   description: 'A two-bedroom accessory dwelling unit designed in Rhino for a garage in Davis. Study models explore how roof openings bring daylight into the home.',

@@ -136,17 +136,14 @@ function Work() {
 
   return (
     <section className="work-page" aria-labelledby="work-title">
-      <div className="work-intro">
-        <h1 id="work-title">{profile.discipline}</h1>
-        <p>{projects.length ? 'Selected work' : 'Selected work, coming soon'}</p>
-      </div>
+      <h1 id="work-title" className="work-intro">{projects.length ? 'Selected work' : 'Selected work, coming soon'}</h1>
       <div className="project-grid">
         {slots.map((project, index) => project ? <ProjectCard key={project.id} project={project} index={index} /> : <Placeholder key={`placeholder-${index}`} index={index} />)}
       </div>
       {projects.length ? (
-        <div className="work-note">
+        <p className="work-note">
           <a className="text-link" href={`mailto:${profile.email}`}>{profile.email}</a>
-        </div>
+        </p>
       ) : (
         <div className="work-note">
           <p>A space for objects, ideas, and the process behind them.<br />New projects will be here soon.</p>

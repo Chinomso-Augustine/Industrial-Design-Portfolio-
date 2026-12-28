@@ -11,7 +11,7 @@ function photo(filename, alt, width = 1650, height = 2200) {
 
 export const accessibleWaterProject = {
   id: 'accessible-water',
-  slot: 6,
+  slot: 2,
   title: 'Accessible Water Fountain',
   category: 'Product design',
   description,
@@ -19,7 +19,7 @@ export const accessibleWaterProject = {
   coverAlt: 'Fountain render',
   metadata: [
     ['Type', 'Group Project'],
-    ['Tools', 'Rhino, Saw'],
+    ['Tools', 'Woodshop'],
     ['Duration', '1 Year', '9/24'],
   ],
   hero: {
@@ -145,7 +145,7 @@ export const accessibleWaterProject = {
     {
       id: 'reflection',
       title: 'Reflection',
-      body: `Collaborating with my team taught me the value of bringing different perspectives together to achieve a common goal. Although we initially had different ideas, as we explored the problem more deeply, we identified common themes within our individual solutions and combined them into a unified concept. This collaborative approach has since guided how I navigate other group projects. Additionally, I found fulfillment in creating something that serves others, and this project reinforced my passion for designing meaningful solutions that positively impact people's lives.`,
+      body: `Working with this team reinforced the value of taking initiative and pursuing opportunities beyond the initial scope of a project. What began as a class assignment evolved into a presentation at UC Davis’s annual conference and an effort to develop a functional prototype in Davis before expanding to Sacramento. After the conference, we inspected UC Davis outdoor and indoor water fountains, consulted with professors that wanted our product in their departments, and explored production possibilities with the university’s manufacturing department. Although our grant applications were unsuccessful, this experience strengthened my ability to collaborate, navigate real-world challenges, and pursue meaningful design solutions with determination and persistence.`,
     },
   ],
 };

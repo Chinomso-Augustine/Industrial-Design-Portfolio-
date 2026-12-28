@@ -35,8 +35,7 @@
 .site-main { width: calc(100% - var(--page-gutter) * 2); max-width: var(--page-width); margin: 0 auto; min-height: calc(100svh - 278px); }
 
 .work-page { padding-top: 22px; }
-.work-intro { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
-.work-intro h1, .work-intro p { font-size: 13px; line-height: 1.5; font-weight: 400; color: var(--muted); }
+.work-intro { margin-bottom: 30px; text-align: right; font-size: 13px; line-height: 1.5; font-weight: 400; color: var(--muted); }
 .project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 26px; }
 .placeholder-image, .project-cover { aspect-ratio: 4 / 3; position: relative; overflow: hidden; background: #f3f3f1; }
 .project-placeholder:nth-child(4n + 2) .placeholder-image { background: #eeefed; }
@@ -52,6 +51,18 @@
 .project-caption h2 { font-size: 15px; line-height: 1.5; font-weight: 400; }
 .project-caption > span { color: var(--muted); font-size: 12px; text-align: right; }
 .project-cover img { height: 100%; object-fit: cover; transition: transform 500ms cubic-bezier(.2,.65,.3,1); }
+/* Extend the poster's blue background through its white print margins. */
+.project-cover:has(img[src$="/accessible-water/fountain-concept.png"]) {
+  background: #c5e8ea;
+  container-type: inline-size;
+  img {
+    object-fit: contain;
+    clip-path: inset(10.5% 4%);
+    /* Keep the poster title below the project number on narrow cards. */
+    translate: 0 clamp(0px, 56px - 13%, 10%);
+    @container (width < 340px) { scale: .88; }
+  }
+}
 .project-open { position: absolute; right: 18px; bottom: 18px; padding: 10px 14px; background: #fff; font-size: 12px; opacity: 0; transform: translateY(8px); transition: opacity 200ms, transform 200ms; }
 .project-link:hover .project-open, .project-link:focus-visible .project-open { opacity: 1; transform: none; }
 .project-link:hover .project-cover img { transform: scale(1.025); }
@@ -486,6 +497,7 @@
 
 [data-project-id="accessible-water"] {
   --photo-gap: clamp(8px, 1.1vw, 16px);
+  --gallery-margin: max(5vw - var(--page-gutter), (100% - var(--page-width)) / 2);
   --section-space: clamp(40px, 5vw, 72px);
 
   .case-study-section { padding-block: var(--section-space); }
@@ -557,10 +569,10 @@
   }
 
   [data-section-id="accessible-water-class-presentation"] {
+    --photo-gap: clamp(14px, 2.4vw, 36px);
     .case-section-copy { max-width: 760px; }
     .case-section-media {
-      max-width: 960px;
-      margin-inline: auto;
+      margin-inline: var(--gallery-margin);
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
     .photo-button { aspect-ratio: 3 / 4; overflow: hidden; }
@@ -579,12 +591,16 @@
     }
   }
 
-  [data-section-id="accessible-water-build"] .case-section-media {
-    grid-template-columns: 16fr 16fr 9fr;
+  [data-section-id="accessible-water-build"] {
+    .case-section-copy, h2 { max-width: none; }
+    .case-section-media { grid-template-columns: 16fr 16fr 9fr; }
     @media (max-width: 700px) {
-      /* Match the 3:4 portrait to two stacked 4:3 photos plus their gap. */
-      grid-template-columns: calc((100% - 1.75 * var(--photo-gap)) * 8 / 17) 1fr;
-      .editorial-photo:last-child { grid-area: 1 / 2 / 3 / 3; }
+      h2 { font-size: min(6vw, 29px); }
+      .case-section-media {
+        /* Match the 3:4 portrait to two stacked 4:3 photos plus their gap. */
+        grid-template-columns: calc((100% - 1.75 * var(--photo-gap)) * 8 / 17) 1fr;
+        .editorial-photo:last-child { grid-area: 1 / 2 / 3 / 3; }
+      }
     }
   }
 
@@ -592,7 +608,7 @@
     --photo-gap: clamp(20px, 2.4vw, 36px);
     .case-section-media {
       /* Use the wider page margins for photos while keeping the text centered. */
-      margin-inline: max(5vw - var(--page-gutter), (100% - var(--page-width)) / 2);
+      margin-inline: var(--gallery-margin);
       @media (max-width: 540px) {
         margin-inline: auto;
         max-width: 400px;
@@ -714,8 +730,7 @@
     .site-nav a { padding: 4px 0; font-size: 15px; }
   }
   .work-page { padding-top: 13px; }
-  .work-intro { display: block; margin-bottom: 25px; }
-  .work-intro p { margin-top: 5px; font-size: 12px; }
+  .work-intro { margin-bottom: 25px; text-align: left; font-size: 12px; }
   .project-grid { grid-template-columns: 1fr; gap: 34px; }
   .placeholder-number { left: 20px; top: 18px; }
   .placeholder-label { left: 20px; bottom: 18px; }
